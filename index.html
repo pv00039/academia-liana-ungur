@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia Liana Ungur · Tennis academy</title>
+<meta name="description" content="A tennis academy built on the professional career of Liana Ungur, former WTA player from Romania. Book a lesson.">
+<meta name="theme-color" content="#f4f4f1">
+<meta property="og:title" content="Academia Liana Ungur">
+<meta property="og:description" content="A tennis academy built on the professional career of Liana Ungur, former WTA player from Romania.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23d8f23a'/%3E%3Cpath d='M6 9c6 3 6 11 0 14M26 9c-6 3-6 11 0 14' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;family=Fragment+Mono&amp;display=swap">
+<link rel="preload" as="image" href="hero-white.webp">
+<style>
+@property --r{syntax:'<length>';inherits:true;initial-value:0px}
+body{margin:0;background:#f4f4f1;font-family:Inter,system-ui,-apple-system,sans-serif}a{color:inherit}a:hover{color:inherit}
+.hero{--x:54%;--y:26%;--px:0;--py:0;transition:--r .8s cubic-bezier(.2,.7,.2,1)}.hero.lit{--r:2600px}
+.drift{transform:translate3d(calc(var(--px) * -14px),calc(var(--py) * -9px),0) scale(1.05);will-change:transform}
+.lit-layer{-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 55%,transparent 100%);mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 55%,transparent 100%)}
+.scrim{opacity:0;transition:opacity .7s}.hero.lit .scrim{opacity:1}
+.ink{color:#121316;transition:color .5s}.hero.lit .ink{color:#fff}.muted{color:#3d4048;transition:color .5s}.hero.lit .muted{color:rgba(255,255,255,.84)}
+@property --fill{syntax:'<percentage>';inherits:false;initial-value:0%}
+.lime{position:relative;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;isolation:isolate;overflow:hidden;color:#121316;font-weight:600;text-decoration:none;white-space:nowrap;filter:drop-shadow(0 8px 11px rgba(0,0,0,.28));transition:scale .5s cubic-bezier(.3,1.45,.5,1)}.lime:hover{scale:1.02}.lime:active{scale:.97}
+.l-fill{position:absolute;inset:0;border-radius:inherit;background:#d8f23a;z-index:-1;transition:opacity .5s cubic-bezier(.2,.8,.2,1)}.l-ink{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:inherit;background:#121316;color:#d8f23a;clip-path:inset(0 100% 0 0 round 999px);transition:clip-path .55s cubic-bezier(.22,.9,.25,1)}
+.l-in{display:flex;align-items:center;transition:translate .55s cubic-bezier(.22,.9,.25,1)}.l-in svg{width:.8em;height:.8em;margin-left:.4em;flex:none;opacity:0;translate:-8px 0;transition:opacity .4s,translate .55s cubic-bezier(.22,.9,.25,1)}
+.l-ring{position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from 0deg,#d8f23a var(--fill),transparent var(--fill));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);transition:--fill .45s cubic-bezier(.65,0,.35,1)}
+.lime:hover .l-fill{opacity:0}.lime:hover .l-ink{clip-path:inset(0 0 0 0 round 999px)}.lime:hover .l-in{translate:-5px 0}.lime:hover .l-in svg{opacity:1;translate:0 0}.lime:hover .l-ring{--fill:100%;transition-duration:1.1s}
+.ghost{border:1.5px solid rgba(18,19,22,.24);transition:border-color .5s}.hero.lit .ghost{border-color:rgba(255,255,255,.5)}
+.seg button{background:transparent;border:0;cursor:pointer}.seg button[aria-pressed=true]{background:#121316;color:#fff}.hero.lit .seg button[aria-pressed=true]{background:#fff;color:#121316}
+.x,.sw,.cw{display:inline-block;will-change:transform,opacity}.mono{font-family:'Fragment Mono',ui-monospace,monospace}.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.mote{position:absolute;border-radius:50%;background:#d8f23a;box-shadow:0 0 8px 2px rgba(216,242,58,.65);opacity:0;animation:rise linear infinite}.hero.lit .mote{background:#fff3d2;box-shadow:0 0 10px 3px rgba(255,210,140,.75)}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}18%{opacity:.85}100%{opacity:0;transform:translate(-14px,-170px)}}
+.flash{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px rgba(255,255,255,.8);opacity:0;animation:pop ease-out infinite}@keyframes pop{0%,95%,100%{opacity:0;transform:scale(.2)}96.5%{opacity:.9;transform:scale(1.3)}}
+.float{animation:float 5s ease-in-out infinite}@keyframes float{0%,100%{transform:translateY(7px)}50%{transform:translateY(-14px)}}
+.halo{animation:halo 5s ease-in-out infinite}@keyframes halo{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+.ballbtn{pointer-events:none;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.ball.live .ballbtn{pointer-events:auto}.ball.live .ballbtn:hover{transform:scale(1.08)}
+.card-in{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.card-in:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(18,19,22,.35)}
+.b-dot,.b-halo{position:absolute;inset:0;border-radius:50%;background:#d8f23a}.b-dot{box-shadow:0 0 0 1.5px rgba(18,19,22,.28),0 0 12px 2px rgba(216,242,58,.85),0 0 28px 6px rgba(216,242,58,.35);animation:flick 7s linear infinite}.b-halo{opacity:0;animation:ring 3.5s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes flick{0%,100%{opacity:1;filter:brightness(1)}45%{opacity:1;filter:brightness(1.18)}68%{opacity:1;filter:brightness(1)}69%{opacity:.2}70.2%{opacity:1}71.4%{opacity:.35}72.6%{opacity:.9}74%{opacity:1;filter:brightness(1.35)}80%{filter:brightness(1)}}@keyframes ring{0%{transform:scale(1);opacity:.75}100%{transform:scale(3.4);opacity:0}}
+.plate{visibility:hidden}.plate .sw{opacity:0;translate:0 22px;transition:opacity .3s,translate .3s}.plate .sw.em{translate:0 28px;transform:skewX(-16deg)}
+.plate.open .sw{opacity:1;translate:0 0;transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),translate .8s cubic-bezier(.25,1.35,.4,1) var(--d,0s)}.plate.open .sw.em{transform:none;transition:opacity .9s ease var(--d,0s),translate 1.1s cubic-bezier(.2,1.1,.3,1) var(--d,0s),transform 1.1s cubic-bezier(.2,1,.3,1) var(--d,0s)}
+.typed{display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:0;transition:width .2s}.plate.open .typed{width:calc(var(--n,20) * 1ch + 1px);transition:width var(--td,.6s) steps(var(--n,20)) var(--tdl,0s)}
+.stem{transform:scaleY(0);transform-origin:top;transition:transform .3s}.plate.open .stem{transform:scaleY(1);transition:transform 1s cubic-bezier(.2,.8,.2,1) 1.15s}
+.now{opacity:0;translate:0 6px;transition:opacity .3s,translate .3s}.plate.open .now{opacity:1;translate:0 0;transition:opacity .4s 1.6s,translate .6s cubic-bezier(.3,1.7,.4,1) 1.6s}
+.nowdot{transform:scale(0);transition:transform .3s}.plate.open .nowdot{transform:scale(1);transition:transform .6s cubic-bezier(.3,1.7,.4,1) 1.6s}.nowdot b{position:absolute;inset:0;border-radius:50%;background:#d8f23a;box-shadow:0 0 10px rgba(216,242,58,.9)}.nowdot i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,247,239,.7);opacity:0}
+.tk{position:absolute;bottom:0;background:#fff7ef;opacity:.35;transform-origin:bottom center;transform:scaleY(.2)}.hr{position:absolute;top:0;width:60px;margin-left:-30px;text-align:center;font-size:12px;color:rgba(255,247,239,.7);opacity:0}.hr:first-child{margin-left:0;text-align:left}.hr:last-child{margin-left:-60px;text-align:right}
+.ball.tw img{animation:tw .7s ease-in-out}@keyframes tw{50%{transform:rotate(14deg) scale(1.16)}}
+.cue{opacity:0;animation:cuein 1.2s ease 3.6s forwards}@keyframes cuein{to{opacity:1}}.cue-line{background:rgba(18,19,22,.18);transition:background .5s}.hero.lit .cue-line{background:rgba(255,255,255,.4)}.cue-line i{position:absolute;left:-2px;top:-6px;width:5px;height:5px;border-radius:50%;background:#d8f23a;box-shadow:0 0 8px rgba(216,242,58,.9);animation:cue 2.4s cubic-bezier(.65,0,.35,1) infinite}@keyframes cue{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(52px);opacity:0}}
+.hero.vid .still{-webkit-mask-image:url(liana-mask.png);mask-image:url(liana-mask.png);-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:62% 50%;mask-position:62% 50%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.fg:not(.xray){-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 55%,#000 100%);mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 55%,#000 100%)}.xray{color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.35);-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 55%,transparent 100%);mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 55%,transparent 100%)}.inkw{color:#fff}.mutedw{color:rgba(255,255,255,.88)}.xray .ghost{border-color:rgba(255,255,255,.55)}.xray .seg span{display:inline-flex;align-items:center;justify-content:center}.xray .seg span[data-on=true]{background:#fff;color:#121316;text-shadow:none}.xray .lime{text-shadow:none}
+:focus-visible{outline:2px solid #d8f23a;outline-offset:3px}
+@media (max-width:760px){.navlinks{display:none!important}.hero .bgimg{object-position:80% 50%!important}.content{justify-content:flex-start!important}.tl{padding-left:52px!important}.tline{left:17px!important}.ti{grid-template-columns:minmax(0,1fr)!important;gap:6px!important}.cards{grid-template-columns:minmax(0,1fr)!important}.mark{width:56px!important;height:56px!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.drift{transform:scale(1.05)!important}.mote,.flash{display:none}.plate{visibility:visible}.cue{opacity:1}.lime:hover{scale:1}}
+[data-lang]{display:contents}
+html[data-lang=en] [data-lang=ro],html[data-lang=ro] [data-lang=en]{display:none!important}
+</style>
+</head>
+<body>
+<div data-ref="root" style="position: relative; overflow-x: clip; background: #f4f4f1">
+
+<section data-ref="hero" class="hero" data-pointermove="onMove" data-pointerenter="onEnter" data-pointerleave="onLeave" style="position: relative; min-height: var(--vh, 810px); overflow: hidden; display: flex; flex-direction: column; background: #f4f4f1; touch-action: pan-y">
+
+<div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden">
+<div class="drift" style="position: absolute; inset: 0">
+<img class="bgimg" src="hero-white.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block">
+</div>
+</div>
+
+<div class="lit-layer" aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden">
+<div class="drift" style="position: absolute; inset: 0">
+<video data-ref="crowd" class="bgimg" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block"></video>
+<img class="bgimg still" src="hero-stadium.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block">
+<span class="flash" style="left: 19.1%; top: 36.0%; animation-duration: 12.6s; animation-delay: -1.4s"></span>
+<span class="flash" style="left: 41.1%; top: 39.9%; animation-duration: 11.3s; animation-delay: -6.6s"></span>
+<span class="flash" style="left: 4.8%; top: 63.2%; animation-duration: 11.1s; animation-delay: -11.8s"></span>
+<span class="flash" style="left: 35.1%; top: 69.5%; animation-duration: 13.5s; animation-delay: -10.2s"></span>
+<span class="flash" style="left: 28.7%; top: 48.9%; animation-duration: 7.7s; animation-delay: -14.1s"></span>
+<span class="flash" style="left: 11.6%; top: 38.5%; animation-duration: 8.7s; animation-delay: -4.9s"></span>
+<span class="flash" style="left: 6.7%; top: 57.6%; animation-duration: 11.0s; animation-delay: -6.0s"></span>
+<span class="flash" style="left: 53.7%; top: 68.6%; animation-duration: 11.8s; animation-delay: -6.7s"></span>
+<span class="flash" style="left: 15.1%; top: 68.4%; animation-duration: 13.0s; animation-delay: -8.0s"></span>
+<span class="flash" style="left: 87.4%; top: 60.4%; animation-duration: 11.1s; animation-delay: -15.5s"></span>
+<span class="flash" style="left: 85.5%; top: 51.0%; animation-duration: 11.5s; animation-delay: -11.2s"></span>
+<span class="flash" style="left: 76.4%; top: 68.9%; animation-duration: 11.9s; animation-delay: -15.8s"></span>
+</div>
+</div>
+
+<div class="scrim" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,10,14,.55) 0%, rgba(8,10,14,0) 26%), linear-gradient(90deg, rgba(8,10,14,.8) 0%, rgba(8,10,14,.5) 36%, rgba(8,10,14,0) 62%)"></div>
+
+<div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1">
+<span class="mote" style="left: 69.6%; top: 28.3%; width: 4.0px; height: 4.0px; animation-duration: 9.0s; animation-delay: -6.2s"></span>
+<span class="mote" style="left: 40.7%; top: 83.3%; width: 4.0px; height: 4.0px; animation-duration: 11.7s; animation-delay: -5.8s"></span>
+<span class="mote" style="left: 82.9%; top: 67.3%; width: 3.1px; height: 3.1px; animation-duration: 7.6s; animation-delay: -7.0s"></span>
+<span class="mote" style="left: 76.3%; top: 31.4%; width: 2.9px; height: 2.9px; animation-duration: 11.5s; animation-delay: -6.8s"></span>
+<span class="mote" style="left: 39.0%; top: 87.6%; width: 2.7px; height: 2.7px; animation-duration: 14.8s; animation-delay: -1.7s"></span>
+<span class="mote" style="left: 93.3%; top: 33.6%; width: 3.8px; height: 3.8px; animation-duration: 10.4s; animation-delay: -7.7s"></span>
+<span class="mote" style="left: 52.8%; top: 32.3%; width: 4.7px; height: 4.7px; animation-duration: 14.9s; animation-delay: -6.2s"></span>
+<span class="mote" style="left: 68.8%; top: 43.8%; width: 2.9px; height: 2.9px; animation-duration: 8.2s; animation-delay: -10.8s"></span>
+<span class="mote" style="left: 57.0%; top: 25.7%; width: 3.4px; height: 3.4px; animation-duration: 14.4s; animation-delay: -3.3s"></span>
+<span class="mote" style="left: 64.2%; top: 37.0%; width: 5.5px; height: 5.5px; animation-duration: 11.8s; animation-delay: -5.6s"></span>
+<span class="mote" style="left: 75.2%; top: 29.8%; width: 5.0px; height: 5.0px; animation-duration: 8.8s; animation-delay: -6.3s"></span>
+<span class="mote" style="left: 38.9%; top: 49.7%; width: 2.4px; height: 2.4px; animation-duration: 12.4s; animation-delay: -9.1s"></span>
+<span class="mote" style="left: 55.5%; top: 51.6%; width: 5.8px; height: 5.8px; animation-duration: 11.0s; animation-delay: -6.1s"></span>
+<span class="mote" style="left: 63.0%; top: 51.6%; width: 5.4px; height: 5.4px; animation-duration: 9.1s; animation-delay: -3.3s"></span>
+<span class="mote" style="left: 43.9%; top: 39.5%; width: 5.0px; height: 5.0px; animation-duration: 13.1s; animation-delay: -12.0s"></span>
+<span class="mote" style="left: 91.6%; top: 81.9%; width: 5.9px; height: 5.9px; animation-duration: 13.0s; animation-delay: -9.0s"></span>
+<span class="mote" style="left: 37.4%; top: 43.3%; width: 4.2px; height: 4.2px; animation-duration: 9.9s; animation-delay: -3.0s"></span>
+<span class="mote" style="left: 77.2%; top: 73.1%; width: 3.6px; height: 3.6px; animation-duration: 9.1s; animation-delay: -13.4s"></span>
+<span class="mote" style="left: 57.6%; top: 62.2%; width: 2.0px; height: 2.0px; animation-duration: 10.5s; animation-delay: -1.3s"></span>
+<span class="mote" style="left: 63.4%; top: 82.8%; width: 6.0px; height: 6.0px; animation-duration: 11.7s; animation-delay: -6.6s"></span>
+<span class="mote" style="left: 83.6%; top: 84.5%; width: 2.5px; height: 2.5px; animation-duration: 9.1s; animation-delay: -0.3s"></span>
+<span class="mote" style="left: 78.4%; top: 70.2%; width: 2.6px; height: 2.6px; animation-duration: 12.3s; animation-delay: -12.2s"></span>
+<span class="mote" style="left: 85.8%; top: 32.1%; width: 2.9px; height: 2.9px; animation-duration: 7.3s; animation-delay: -1.1s"></span>
+<span class="mote" style="left: 68.2%; top: 79.8%; width: 2.1px; height: 2.1px; animation-duration: 13.7s; animation-delay: -2.0s"></span>
+<span class="mote" style="left: 39.1%; top: 40.1%; width: 4.0px; height: 4.0px; animation-duration: 10.9s; animation-delay: -0.9s"></span>
+<span class="mote" style="left: 49.8%; top: 41.3%; width: 3.4px; height: 3.4px; animation-duration: 13.3s; animation-delay: -1.9s"></span>
+</div>
+
+<div data-ref="shadow" aria-hidden="true" style="position: absolute; left: 54.3%; top: 85%; z-index: 1; width: 130px; height: 20px; margin-left: -65px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(20,20,26,.32) 0%, rgba(20,20,26,0) 70%); filter: blur(2px)"></div>
+
+<div data-ref="fg" class="fg" style="position: relative; z-index: 3; flex: 1; display: flex; flex-direction: column">
+<header style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 20px clamp(16px, 4vw, 56px)">
+<a href="#" class="ink" aria-label="Academia Liana Ungur, home" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -14px; text-decoration: none">
+<span class="beacon" aria-hidden="true" style="position: relative; width: 16px; height: 16px; flex: none"><i class="b-halo"></i><i class="b-dot"></i></span>
+</a>
+<div data-lang="en">
+<nav class="navlinks ink" aria-label="Main" style="display: flex; gap: 30px; font-size: 15px; font-weight: 500">
+<a href="#story" style="text-decoration: none">Academy</a>
+<a href="#lessons" style="text-decoration: none">Lessons</a>
+<a href="#career" style="text-decoration: none">About Liana</a>
+<a href="#book" style="text-decoration: none">Contact</a>
+</nav>
+</div>
+<div data-lang="ro">
+<nav class="navlinks ink" aria-label="Principal" style="display: flex; gap: 30px; font-size: 15px; font-weight: 500">
+<a href="#story" style="text-decoration: none">Academia</a>
+<a href="#lessons" style="text-decoration: none">Lecții</a>
+<a href="#career" style="text-decoration: none">Despre Liana</a>
+<a href="#book" style="text-decoration: none">Contact</a>
+</nav>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<div class="seg ghost" role="group" aria-label="Language" style="display: flex; border-radius: 999px; padding: 3px">
+<button class="ink" data-pressed="en" data-click="setEn" style="min-width: 44px; height: 38px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600">EN</button>
+<button class="ink" data-pressed="ro" data-click="setRo" style="min-width: 44px; height: 38px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600">RO</button>
+</div>
+<div data-lang="en">
+<a href="#book" class="lime" style="height: 44px; padding: 0 20px; font-size: 15px"><span class="l-fill"></span><span class="l-label">Book a lesson</span><span class="l-ink" aria-hidden="true"><span class="l-in">Book a lesson<svg aria-hidden="true" viewBox="0 0 28 28"><path d="M8 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".5"></path><path d="M14 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span><span class="l-ring"></span></a>
+</div>
+<div data-lang="ro">
+<a href="#book" class="lime" style="height: 44px; padding: 0 20px; font-size: 15px"><span class="l-fill"></span><span class="l-label">Programează</span><span class="l-ink" aria-hidden="true"><span class="l-in">Programează<svg aria-hidden="true" viewBox="0 0 28 28"><path d="M8 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".5"></path><path d="M14 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span><span class="l-ring"></span></a>
+</div>
+</div>
+</header>
+
+<div class="content" style="position: relative; z-index: 3; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; max-width: 700px; padding: 24px clamp(16px, 4vw, 56px) 56px">
+<h1 class="ink" style="margin: 0; font-size: clamp(42px, 5.6vw, 82px); line-height: 1; font-weight: 600; letter-spacing: -0.03em"><span class="x serif" style="font-size: 1.1em">Academia</span><br><span class="x">Liana</span> <span class="x">Ungur</span></h1>
+
+<div data-lang="en">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<p class="muted" style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 36ch"><span class="x">A</span> <span class="x">tennis</span> <span class="x">academy</span> <span class="x">built</span> <span class="x">on</span> <span class="x">the</span> <span class="x">professional</span> <span class="x">career</span> <span class="x">of</span> <span class="x">Liana</span> <span class="x">Ungur,</span> <span class="x">former</span> <span class="x">WTA</span> <span class="x">player</span> <span class="x">from</span> <span class="x">Romania.</span></p>
+<div class="ink xb" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 1px solid currentColor; padding-top: 16px; max-width: 520px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">157</span><span class="muted" style="font-size: 13px; line-height: 1.35">WTA career-high singles ranking, 2010</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">346</span><span class="muted" style="font-size: 13px; line-height: 1.35">professional singles match wins</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">2000</span><span class="muted" style="font-size: 13px; line-height: 1.35">the year she turned pro</span></div>
+</div>
+<div class="xb" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<a href="#book" class="lime" style="height: 54px; padding: 0 28px; font-size: 16px"><span class="l-fill"></span><span class="l-label">Book a lesson</span><span class="l-ink" aria-hidden="true"><span class="l-in">Book a lesson<svg aria-hidden="true" viewBox="0 0 28 28"><path d="M8 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".5"></path><path d="M14 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span><span class="l-ring"></span></a>
+<button class="ghost ink" data-click="toggleLit" style="display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 22px; border-radius: 999px; background: transparent; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #d8f23a; box-shadow: 0 0 10px rgba(216,242,58,.9)"></span><span data-text="litLabel"></span></button>
+</div>
+<p class="muted xb mono" style="margin: 0; font-size: 13px">[ move across the picture or tap the ball ]</p>
+</div>
+</div>
+
+<div data-lang="ro">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<p class="muted" style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 36ch"><span class="x">O</span> <span class="x">academie</span> <span class="x">de</span> <span class="x">tenis</span> <span class="x">construită</span> <span class="x">pe</span> <span class="x">cariera</span> <span class="x">profesionistă</span> <span class="x">a</span> <span class="x">Lianei</span> <span class="x">Ungur,</span> <span class="x">fostă</span> <span class="x">jucătoare</span> <span class="x">WTA</span> <span class="x">din</span> <span class="x">România.</span></p>
+<div class="ink xb" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 1px solid currentColor; padding-top: 16px; max-width: 520px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">157</span><span class="muted" style="font-size: 13px; line-height: 1.35">cel mai bun clasament WTA la simplu, 2010</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">346</span><span class="muted" style="font-size: 13px; line-height: 1.35">victorii în meciuri de simplu ca profesionistă</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">2000</span><span class="muted" style="font-size: 13px; line-height: 1.35">anul în care a devenit profesionistă</span></div>
+</div>
+<div class="xb" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<a href="#book" class="lime" style="height: 54px; padding: 0 28px; font-size: 16px"><span class="l-fill"></span><span class="l-label">Programează o lecție</span><span class="l-ink" aria-hidden="true"><span class="l-in">Programează o lecție<svg aria-hidden="true" viewBox="0 0 28 28"><path d="M8 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".5"></path><path d="M14 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span><span class="l-ring"></span></a>
+<button class="ghost ink" data-click="toggleLit" style="display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 22px; border-radius: 999px; background: transparent; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #d8f23a; box-shadow: 0 0 10px rgba(216,242,58,.9)"></span><span data-text="litLabel"></span></button>
+</div>
+<p class="muted xb mono" style="margin: 0; font-size: 13px">[ treci peste imagine sau atinge mingea ]</p>
+</div>
+</div>
+</div>
+</div>
+<div data-ref="xray" class="fg xray" aria-hidden="true" style="position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; pointer-events: none">
+<div style="position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 20px clamp(16px, 4vw, 56px)">
+<span class="inkw" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -14px; text-decoration: none">
+<span class="beacon" aria-hidden="true" style="position: relative; width: 16px; height: 16px; flex: none"><i class="b-halo"></i><i class="b-dot"></i></span>
+</span>
+<div data-lang="en">
+<div class="navlinks inkw" style="display: flex; gap: 30px; font-size: 15px; font-weight: 500">
+<span style="text-decoration: none">Academy</span>
+<span style="text-decoration: none">Lessons</span>
+<span style="text-decoration: none">About Liana</span>
+<span style="text-decoration: none">Contact</span>
+</div>
+</div>
+<div data-lang="ro">
+<div class="navlinks inkw" style="display: flex; gap: 30px; font-size: 15px; font-weight: 500">
+<span style="text-decoration: none">Academia</span>
+<span style="text-decoration: none">Lecții</span>
+<span style="text-decoration: none">Despre Liana</span>
+<span style="text-decoration: none">Contact</span>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<div class="seg ghost" style="display: flex; border-radius: 999px; padding: 3px">
+<span class="inkw" data-onlang="en" style="min-width: 44px; height: 38px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600">EN</span>
+<span class="inkw" data-onlang="ro" style="min-width: 44px; height: 38px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600">RO</span>
+</div>
+<div data-lang="en">
+<span class="lime" style="height: 44px; padding: 0 20px; font-size: 15px"><span class="l-fill"></span><span class="l-label">Book a lesson</span><span class="l-ink" aria-hidden="true"><span class="l-in">Book a lesson<svg aria-hidden="true" viewBox="0 0 28 28"><path d="M8 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".5"></path><path d="M14 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span><span class="l-ring"></span></span>
+</div>
+<div data-lang="ro">
+<span class="lime" style="height: 44px; padding: 0 20px; font-size: 15px"><span class="l-fill"></span><span class="l-label">Programează</span><span class="l-ink" aria-hidden="true"><span class="l-in">Programează<svg aria-hidden="true" viewBox="0 0 28 28"><path d="M8 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".5"></path><path d="M14 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span><span class="l-ring"></span></span>
+</div>
+</div>
+</div>
+
+<div class="content" style="position: relative; z-index: 3; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; max-width: 700px; padding: 24px clamp(16px, 4vw, 56px) 56px">
+<div class="inkw" style="margin: 0; font-size: clamp(42px, 5.6vw, 82px); line-height: 1; font-weight: 600; letter-spacing: -0.03em"><span class="x serif" style="font-size: 1.1em">Academia</span><br><span class="x">Liana</span> <span class="x">Ungur</span></div>
+
+<div data-lang="en">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="mutedw" style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 36ch"><span class="x">A</span> <span class="x">tennis</span> <span class="x">academy</span> <span class="x">built</span> <span class="x">on</span> <span class="x">the</span> <span class="x">professional</span> <span class="x">career</span> <span class="x">of</span> <span class="x">Liana</span> <span class="x">Ungur,</span> <span class="x">former</span> <span class="x">WTA</span> <span class="x">player</span> <span class="x">from</span> <span class="x">Romania.</span></div>
+<div class="inkw xb" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 1px solid currentColor; padding-top: 16px; max-width: 520px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">157</span><span class="mutedw" style="font-size: 13px; line-height: 1.35">WTA career-high singles ranking, 2010</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">346</span><span class="mutedw" style="font-size: 13px; line-height: 1.35">professional singles match wins</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">2000</span><span class="mutedw" style="font-size: 13px; line-height: 1.35">the year she turned pro</span></div>
+</div>
+<div class="xb" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<span class="lime" style="height: 54px; padding: 0 28px; font-size: 16px"><span class="l-fill"></span><span class="l-label">Book a lesson</span><span class="l-ink" aria-hidden="true"><span class="l-in">Book a lesson<svg aria-hidden="true" viewBox="0 0 28 28"><path d="M8 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".5"></path><path d="M14 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span><span class="l-ring"></span></span>
+<span class="ghost inkw" style="display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 22px; border-radius: 999px; background: transparent; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #d8f23a; box-shadow: 0 0 10px rgba(216,242,58,.9)"></span><span data-text="litLabel"></span></span>
+</div>
+<div class="mutedw xb mono" style="margin: 0; font-size: 13px">[ move across the picture or tap the ball ]</div>
+</div>
+</div>
+
+<div data-lang="ro">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="mutedw" style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 36ch"><span class="x">O</span> <span class="x">academie</span> <span class="x">de</span> <span class="x">tenis</span> <span class="x">construită</span> <span class="x">pe</span> <span class="x">cariera</span> <span class="x">profesionistă</span> <span class="x">a</span> <span class="x">Lianei</span> <span class="x">Ungur,</span> <span class="x">fostă</span> <span class="x">jucătoare</span> <span class="x">WTA</span> <span class="x">din</span> <span class="x">România.</span></div>
+<div class="inkw xb" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 1px solid currentColor; padding-top: 16px; max-width: 520px">
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">157</span><span class="mutedw" style="font-size: 13px; line-height: 1.35">cel mai bun clasament WTA la simplu, 2010</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">346</span><span class="mutedw" style="font-size: 13px; line-height: 1.35">victorii în meciuri de simplu ca profesionistă</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">2000</span><span class="mutedw" style="font-size: 13px; line-height: 1.35">anul în care a devenit profesionistă</span></div>
+</div>
+<div class="xb" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<span class="lime" style="height: 54px; padding: 0 28px; font-size: 16px"><span class="l-fill"></span><span class="l-label">Programează o lecție</span><span class="l-ink" aria-hidden="true"><span class="l-in">Programează o lecție<svg aria-hidden="true" viewBox="0 0 28 28"><path d="M8 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".5"></path><path d="M14 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span><span class="l-ring"></span></span>
+<span class="ghost inkw" style="display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 22px; border-radius: 999px; background: transparent; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #d8f23a; box-shadow: 0 0 10px rgba(216,242,58,.9)"></span><span data-text="litLabel"></span></span>
+</div>
+<div class="mutedw xb mono" style="margin: 0; font-size: 13px">[ treci peste imagine sau atinge mingea ]</div>
+</div>
+</div>
+</div>
+</div>
+<div data-ref="cue" aria-hidden="true" style="position: absolute; left: 50%; bottom: 22px; z-index: 3; width: 120px; margin-left: -60px; pointer-events: none">
+<div class="cue" style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+<span class="mono muted" style="font-size: 12px"><span data-text="scrollLabel"></span></span>
+<span class="cue-line" style="position: relative; display: block; width: 1px; height: 44px; overflow: hidden"><i></i></span>
+</div>
+</div>
+</section>
+
+<section id="story" data-ref="wrap" style="position: relative; height: 1960px; padding: 0 clamp(12px, 3vw, 40px)">
+<div data-ref="plate" class="plate" data-pointermove="onPlateMove" data-pointerleave="onPlateLeave" style="position: sticky; top: calc((var(--vh, 810px) - 560px) / 2); height: 560px; max-width: 1280px; margin: 0 auto; border-radius: 32px; overflow: hidden; background: #c2502b; color: #fff7ef">
+<svg data-ref="dotsSvg" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; color: rgba(255,247,239,.3)"><defs><pattern id="stdot" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="25.5" cy="25.5" r="1.5" fill="currentColor"></circle></pattern></defs><rect width="100%" height="100%" fill="url(#stdot)"></rect></svg>
+<canvas data-ref="dots" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"></canvas>
+<div style="position: relative; height: 100%; box-sizing: border-box; padding: 32px clamp(20px, 4vw, 56px) 26px; display: flex; flex-direction: column; align-items: center; text-align: center">
+<div data-lang="en">
+<p class="mono" style="margin: 0; font-size: 13px; color: rgba(255,247,239,.75)"><span class="typed">[ the story ]</span></p>
+<p style="margin: 22px 0 0; font-size: clamp(24px, 3.2vw, 46px); line-height: 1.14; font-weight: 600; letter-spacing: -0.03em; max-width: 1120px"><span class="sw">From</span> <span class="sw">the</span> <span class="sw em serif">clay courts</span> <span class="sw">of</span> <span class="sw">Romania</span> <span class="sw">to</span> <span class="sw">the</span> <span class="sw">WTA</span> <span class="sw">tour,</span> <span class="sw">Liana</span> <span class="sw">Ungur</span> <span class="sw">spent</span> <span class="sw">more</span> <span class="sw">than</span> <span class="sw">a</span> <span class="sw">decade</span> <span class="sw">competing</span> <span class="sw">with</span> <span class="sw">the</span> <span class="sw">best.</span> <span class="sw">Now</span> <span class="sw">that</span> <span class="sw">experience</span> <span class="sw">is</span> <span class="sw em serif">yours,</span> <span class="sw">one</span> <span class="sw">lesson</span> <span class="sw">at</span> <span class="sw">a</span> <span class="sw">time.</span></p>
+</div>
+<div data-lang="ro">
+<p class="mono" style="margin: 0; font-size: 13px; color: rgba(255,247,239,.75)"><span class="typed">[ povestea ]</span></p>
+<p style="margin: 22px 0 0; font-size: clamp(24px, 3.2vw, 46px); line-height: 1.14; font-weight: 600; letter-spacing: -0.03em; max-width: 1120px"><span class="sw">De</span> <span class="sw">pe</span> <span class="sw">terenurile</span> <span class="sw">de</span> <span class="sw em serif">zgură</span> <span class="sw">din</span> <span class="sw">România</span> <span class="sw">până</span> <span class="sw">în</span> <span class="sw">circuitul</span> <span class="sw">WTA,</span> <span class="sw">Liana</span> <span class="sw">Ungur</span> <span class="sw">a</span> <span class="sw">concurat</span> <span class="sw">peste</span> <span class="sw">un</span> <span class="sw">deceniu</span> <span class="sw">cu</span> <span class="sw">cele</span> <span class="sw">mai</span> <span class="sw">bune.</span> <span class="sw">Acum</span> <span class="sw">experiența</span> <span class="sw">ei</span> <span class="sw">devine</span> <span class="sw em serif">a ta,</span> <span class="sw">lecție</span> <span class="sw">cu</span> <span class="sw">lecție.</span></p>
+</div>
+<div data-ref="mark" class="mark" aria-hidden="true" style="width: 76px; height: 76px; flex: none; margin-top: 26px; border-radius: 50%"></div>
+<i class="stem" aria-hidden="true" style="display: block; width: 1px; flex: 1; min-height: 20px; background: rgba(255,247,239,.6)"></i>
+<div aria-hidden="true" style="position: relative; width: 100%">
+<div data-lang="en">
+<p class="mono" style="position: absolute; left: 0; bottom: 46px; margin: 0; font-size: 12px; color: rgba(255,247,239,.75)"><span class="typed">[ one tick, one lesson ]</span></p>
+</div>
+<div data-lang="ro">
+<p class="mono" style="position: absolute; left: 0; bottom: 46px; margin: 0; font-size: 12px; color: rgba(255,247,239,.75)"><span class="typed">[ o linie, o lecție ]</span></p>
+</div>
+<p class="mono now" style="position: absolute; left: calc(50% + 14px); bottom: 40px; margin: 0; font-size: 12px; color: rgba(255,247,239,.8)"><span data-text="nowLabel"></span></p>
+<div class="ruler" style="position: relative; height: 18px">
+<i class="tk" data-p="0.0000" style="left: 0.000%; height: 18px; width: 2px"></i>
+<i class="tk" data-p="0.0083" style="left: 0.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.0167" style="left: 1.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.0250" style="left: 2.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.0333" style="left: 3.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.0417" style="left: 4.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.0500" style="left: 5.000%; height: 11px; width: 1px"></i>
+<i class="tk" data-p="0.0583" style="left: 5.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.0667" style="left: 6.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.0750" style="left: 7.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.0833" style="left: 8.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.0917" style="left: 9.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.1000" style="left: 10.000%; height: 18px; width: 2px"></i>
+<i class="tk" data-p="0.1083" style="left: 10.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.1167" style="left: 11.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.1250" style="left: 12.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.1333" style="left: 13.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.1417" style="left: 14.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.1500" style="left: 15.000%; height: 11px; width: 1px"></i>
+<i class="tk" data-p="0.1583" style="left: 15.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.1667" style="left: 16.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.1750" style="left: 17.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.1833" style="left: 18.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.1917" style="left: 19.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.2000" style="left: 20.000%; height: 18px; width: 2px"></i>
+<i class="tk" data-p="0.2083" style="left: 20.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.2167" style="left: 21.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.2250" style="left: 22.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.2333" style="left: 23.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.2417" style="left: 24.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.2500" style="left: 25.000%; height: 11px; width: 1px"></i>
+<i class="tk" data-p="0.2583" style="left: 25.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.2667" style="left: 26.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.2750" style="left: 27.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.2833" style="left: 28.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.2917" style="left: 29.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.3000" style="left: 30.000%; height: 18px; width: 2px"></i>
+<i class="tk" data-p="0.3083" style="left: 30.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.3167" style="left: 31.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.3250" style="left: 32.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.3333" style="left: 33.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.3417" style="left: 34.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.3500" style="left: 35.000%; height: 11px; width: 1px"></i>
+<i class="tk" data-p="0.3583" style="left: 35.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.3667" style="left: 36.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.3750" style="left: 37.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.3833" style="left: 38.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.3917" style="left: 39.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.4000" style="left: 40.000%; height: 18px; width: 2px"></i>
+<i class="tk" data-p="0.4083" style="left: 40.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.4167" style="left: 41.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.4250" style="left: 42.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.4333" style="left: 43.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.4417" style="left: 44.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.4500" style="left: 45.000%; height: 11px; width: 1px"></i>
+<i class="tk" data-p="0.4583" style="left: 45.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.4667" style="left: 46.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.4750" style="left: 47.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.4833" style="left: 48.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.4917" style="left: 49.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.5083" style="left: 50.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.5167" style="left: 51.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.5250" style="left: 52.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.5333" style="left: 53.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.5417" style="left: 54.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.5500" style="left: 55.000%; height: 11px; width: 1px"></i>
+<i class="tk" data-p="0.5583" style="left: 55.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.5667" style="left: 56.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.5750" style="left: 57.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.5833" style="left: 58.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.5917" style="left: 59.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.6000" style="left: 60.000%; height: 18px; width: 2px"></i>
+<i class="tk" data-p="0.6083" style="left: 60.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.6167" style="left: 61.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.6250" style="left: 62.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.6333" style="left: 63.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.6417" style="left: 64.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.6500" style="left: 65.000%; height: 11px; width: 1px"></i>
+<i class="tk" data-p="0.6583" style="left: 65.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.6667" style="left: 66.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.6750" style="left: 67.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.6833" style="left: 68.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.6917" style="left: 69.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.7000" style="left: 70.000%; height: 18px; width: 2px"></i>
+<i class="tk" data-p="0.7083" style="left: 70.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.7167" style="left: 71.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.7250" style="left: 72.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.7333" style="left: 73.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.7417" style="left: 74.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.7500" style="left: 75.000%; height: 11px; width: 1px"></i>
+<i class="tk" data-p="0.7583" style="left: 75.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.7667" style="left: 76.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.7750" style="left: 77.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.7833" style="left: 78.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.7917" style="left: 79.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.8000" style="left: 80.000%; height: 18px; width: 2px"></i>
+<i class="tk" data-p="0.8083" style="left: 80.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.8167" style="left: 81.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.8250" style="left: 82.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.8333" style="left: 83.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.8417" style="left: 84.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.8500" style="left: 85.000%; height: 11px; width: 1px"></i>
+<i class="tk" data-p="0.8583" style="left: 85.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.8667" style="left: 86.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.8750" style="left: 87.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.8833" style="left: 88.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.8917" style="left: 89.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.9000" style="left: 90.000%; height: 18px; width: 2px"></i>
+<i class="tk" data-p="0.9083" style="left: 90.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.9167" style="left: 91.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.9250" style="left: 92.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.9333" style="left: 93.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.9417" style="left: 94.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.9500" style="left: 95.000%; height: 11px; width: 1px"></i>
+<i class="tk" data-p="0.9583" style="left: 95.833%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.9667" style="left: 96.667%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.9750" style="left: 97.500%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.9833" style="left: 98.333%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="0.9917" style="left: 99.167%; height: 6px; width: 1px"></i>
+<i class="tk" data-p="1.0000" style="left: 100.000%; height: 18px; width: 2px"></i>
+<span class="nowdot" style="position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; margin-left: -5px"><b></b><i></i></span>
+</div>
+<div class="mono" style="position: relative; height: 16px; margin-top: 10px">
+<span class="hr" data-p="0.00" style="left: 0%">09:00</span>
+<span class="hr" data-p="0.20" style="left: 20%">11:00</span>
+<span class="hr" data-p="0.40" style="left: 40%">13:00</span>
+<span class="hr" data-p="0.60" style="left: 60%">15:00</span>
+<span class="hr" data-p="0.80" style="left: 80%">17:00</span>
+<span class="hr" data-p="1.00" style="left: 100%">19:00</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="career" data-ref="career" style="position: relative; padding: 14vh clamp(16px, 4vw, 56px) 22vh">
+<div style="max-width: 1060px; display: flex; flex-direction: column; gap: 20px">
+<div data-lang="en">
+<p class="mono" style="margin: 0; font-size: 13px; color: #3d4048">[ the career ]</p>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.02; font-weight: 600; letter-spacing: -0.03em; color: #121316">A career built on <span class="serif">clay</span>.</h2>
+</div>
+<div data-lang="ro">
+<p class="mono" style="margin: 0; font-size: 13px; color: #3d4048">[ cariera ]</p>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.02; font-weight: 600; letter-spacing: -0.03em; color: #121316">O carieră construită pe <span class="serif">zgură</span>.</h2>
+</div>
+</div>
+<div class="tl" style="position: relative; margin-top: 12vh; padding-left: 112px; display: flex; flex-direction: column; gap: 16vh; max-width: 1100px">
+<div data-ref="line" class="tline" aria-hidden="true" style="position: absolute; left: 40px; top: 0; bottom: 0; width: 2px; background: rgba(18,19,22,.12)">
+<div data-ref="fill" style="position: absolute; inset: 0; background: #121316; transform-origin: top; transform: scaleY(0)"></div>
+</div>
+<div data-lang="en">
+<div style="display: flex; flex-direction: column; gap: 16vh">
+<article class="ti" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px 48px; align-items: baseline"><span class="tp serif" style="font-size: clamp(52px, 6vw, 88px); line-height: 0.9; color: #121316">2000</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="tp" style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Turns professional</h3><p class="tp" style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048; max-width: 46ch">Liana starts competing on the professional circuit.</p></div></article>
+<article class="ti" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px 48px; align-items: baseline"><span class="tp serif" style="font-size: clamp(52px, 6vw, 88px); line-height: 0.9; color: #121316">2004</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="tp" style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Titles on clay</h3><p class="tp" style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048; max-width: 46ch">Wins ITF titles on clay in Rebecq, Belgium, and Arad, Romania.</p></div></article>
+<article class="ti" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px 48px; align-items: baseline"><span class="tp serif" style="font-size: clamp(52px, 6vw, 88px); line-height: 0.9; color: #121316">2010</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="tp" style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Career-high No. 157</h3><p class="tp" style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048; max-width: 46ch">Reaches her highest WTA singles ranking in December 2010.</p></div></article>
+<article class="ti" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px 48px; align-items: baseline"><span class="tp serif" style="font-size: clamp(52px, 6vw, 88px); line-height: 0.9; color: #121316">346</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="tp" style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Professional singles wins</h3><p class="tp" style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048; max-width: 46ch">A record built match by match on the WTA and ITF circuits.</p></div></article>
+<article class="ti" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px 48px; align-items: baseline"><span class="tp serif" style="font-size: clamp(52px, 6vw, 88px); line-height: 0.9; color: #121316">Today</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="tp" style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Academia Liana Ungur</h3><p class="tp" style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048; max-width: 46ch">The experience of the tour, passed on to the next generation of players.</p></div></article>
+</div>
+</div>
+<div data-lang="ro">
+<div style="display: flex; flex-direction: column; gap: 16vh">
+<article class="ti" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px 48px; align-items: baseline"><span class="tp serif" style="font-size: clamp(52px, 6vw, 88px); line-height: 0.9; color: #121316">2000</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="tp" style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Devine profesionistă</h3><p class="tp" style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048; max-width: 46ch">Liana începe să concureze în circuitul profesionist.</p></div></article>
+<article class="ti" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px 48px; align-items: baseline"><span class="tp serif" style="font-size: clamp(52px, 6vw, 88px); line-height: 0.9; color: #121316">2004</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="tp" style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Titluri pe zgură</h3><p class="tp" style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048; max-width: 46ch">Câștigă titluri ITF pe zgură la Rebecq, în Belgia, și la Arad, în România.</p></div></article>
+<article class="ti" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px 48px; align-items: baseline"><span class="tp serif" style="font-size: clamp(52px, 6vw, 88px); line-height: 0.9; color: #121316">2010</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="tp" style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Locul 157 WTA</h3><p class="tp" style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048; max-width: 46ch">Atinge cel mai bun clasament WTA la simplu în decembrie 2010.</p></div></article>
+<article class="ti" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px 48px; align-items: baseline"><span class="tp serif" style="font-size: clamp(52px, 6vw, 88px); line-height: 0.9; color: #121316">346</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="tp" style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Victorii la simplu</h3><p class="tp" style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048; max-width: 46ch">Un palmares construit meci cu meci în circuitele WTA și ITF.</p></div></article>
+<article class="ti" style="display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 12px 48px; align-items: baseline"><span class="tp serif" style="font-size: clamp(52px, 6vw, 88px); line-height: 0.9; color: #121316">Astăzi</span><div style="display: flex; flex-direction: column; gap: 8px"><h3 class="tp" style="margin: 0; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Academia Liana Ungur</h3><p class="tp" style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048; max-width: 46ch">Experiența din circuit, transmisă următoarei generații de jucători.</p></div></article>
+</div>
+</div>
+</div>
+</section>
+
+<section id="lessons" data-ref="prog" style="position: relative; padding: 10vh clamp(16px, 4vw, 56px) 18vh">
+<div data-lang="en">
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 1240px">
+<p class="mono" style="margin: 0; font-size: 13px; color: #3d4048">[ lessons ]</p>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.02; font-weight: 600; letter-spacing: -0.03em; color: #121316">Lessons for every <span class="serif">level</span>.</h2>
+<div class="cards" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px">
+<div class="card"><div class="card-in" style="height: 100%; box-sizing: border-box; background: #fff; border: 1px solid rgba(18,19,22,.1); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 280px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #d8f23a; box-shadow: 0 0 12px rgba(216,242,58,.9)"></span><h3 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Private <span class="serif">lessons</span></h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048">One-on-one sessions shaped around your game, at any level.</p><p class="mono" style="margin: auto 0 0; font-size: 13px; color: #3d4048">[ schedule and price ]</p></div></div>
+<div class="card"><div class="card-in" style="height: 100%; box-sizing: border-box; background: #fff; border: 1px solid rgba(18,19,22,.1); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 280px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #d8f23a; box-shadow: 0 0 12px rgba(216,242,58,.9)"></span><h3 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Group <span class="serif">training</span></h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048">Small groups, drills and match play for players who like company on court.</p><p class="mono" style="margin: auto 0 0; font-size: 13px; color: #3d4048">[ schedule and price ]</p></div></div>
+<div class="card"><div class="card-in" style="height: 100%; box-sizing: border-box; background: #fff; border: 1px solid rgba(18,19,22,.1); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 280px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #d8f23a; box-shadow: 0 0 12px rgba(216,242,58,.9)"></span><h3 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Junior <span class="serif">academy</span></h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048">Technique, footwork and confidence for young players starting out.</p><p class="mono" style="margin: auto 0 0; font-size: 13px; color: #3d4048">[ schedule and price ]</p></div></div>
+</div>
+<p class="mono" style="margin: 8px 0 0; font-size: 12px; color: #5b5e66">Sample programmes: replace them with the academy's own.</p>
+</div>
+</div>
+<div data-lang="ro">
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 1240px">
+<p class="mono" style="margin: 0; font-size: 13px; color: #3d4048">[ lecții ]</p>
+<h2 style="margin: 0; font-size: clamp(34px, 4.4vw, 64px); line-height: 1.02; font-weight: 600; letter-spacing: -0.03em; color: #121316">Lecții pentru orice <span class="serif">nivel</span>.</h2>
+<div class="cards" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px">
+<div class="card"><div class="card-in" style="height: 100%; box-sizing: border-box; background: #fff; border: 1px solid rgba(18,19,22,.1); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 280px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #d8f23a; box-shadow: 0 0 12px rgba(216,242,58,.9)"></span><h3 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Lecții <span class="serif">private</span></h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048">Sesiuni unu la unu, construite în jurul jocului tău, la orice nivel.</p><p class="mono" style="margin: auto 0 0; font-size: 13px; color: #3d4048">[ program și preț ]</p></div></div>
+<div class="card"><div class="card-in" style="height: 100%; box-sizing: border-box; background: #fff; border: 1px solid rgba(18,19,22,.1); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 280px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #d8f23a; box-shadow: 0 0 12px rgba(216,242,58,.9)"></span><h3 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Antrenament în <span class="serif">grup</span></h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048">Grupuri mici, exerciții și meciuri pentru cei care vor companie pe teren.</p><p class="mono" style="margin: auto 0 0; font-size: 13px; color: #3d4048">[ program și preț ]</p></div></div>
+<div class="card"><div class="card-in" style="height: 100%; box-sizing: border-box; background: #fff; border: 1px solid rgba(18,19,22,.1); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 14px; min-height: 280px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #d8f23a; box-shadow: 0 0 12px rgba(216,242,58,.9)"></span><h3 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; color: #121316">Academia de <span class="serif">juniori</span></h3><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3d4048">Tehnică, deplasare și încredere pentru tinerii jucători la început de drum.</p><p class="mono" style="margin: auto 0 0; font-size: 13px; color: #3d4048">[ program și preț ]</p></div></div>
+</div>
+<p class="mono" style="margin: 8px 0 0; font-size: 12px; color: #5b5e66">Programe exemplu: înlocuiește-le cu cele ale academiei.</p>
+</div>
+</div>
+</section>
+
+<section id="book" data-ref="cta" style="position: relative; background: #121316; color: #fff; padding: 24vh clamp(16px, 4vw, 56px) 48px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
+<div data-lang="en">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 28px">
+<h2 style="margin: 0; font-size: clamp(40px, 6.4vw, 96px); line-height: 1; font-weight: 600; letter-spacing: -0.035em; max-width: 14ch"><span class="cw">Your</span> <span class="cw serif">first</span> <span class="cw serif">serve</span> <span class="cw">starts</span> <span class="cw">here.</span></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.78)">Book a lesson and step onto the court.</p>
+<a data-ref="ctaBtn" href="#book" class="lime" style="height: 58px; padding: 0 32px; font-size: 17px; margin-top: 96px"><span class="l-fill"></span><span class="l-label">Book a lesson</span><span class="l-ink" aria-hidden="true"><span class="l-in">Book a lesson<svg aria-hidden="true" viewBox="0 0 28 28"><path d="M8 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".5"></path><path d="M14 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span><span class="l-ring"></span></a>
+</div>
+</div>
+<div data-lang="ro">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 28px">
+<h2 style="margin: 0; font-size: clamp(40px, 6.4vw, 96px); line-height: 1; font-weight: 600; letter-spacing: -0.035em; max-width: 14ch"><span class="cw">Primul</span> <span class="cw">tău</span> <span class="cw serif">serviciu</span> <span class="cw">începe</span> <span class="cw">aici.</span></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.78)">Programează o lecție și intră pe teren.</p>
+<a data-ref="ctaBtn" href="#book" class="lime" style="height: 58px; padding: 0 32px; font-size: 17px; margin-top: 96px"><span class="l-fill"></span><span class="l-label">Programează o lecție</span><span class="l-ink" aria-hidden="true"><span class="l-in">Programează o lecție<svg aria-hidden="true" viewBox="0 0 28 28"><path d="M8 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".5"></path><path d="M14 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span><span class="l-ring"></span></a>
+</div>
+</div>
+<footer class="mono" style="width: 100%; max-width: 1240px; margin-top: 22vh; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.16); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 13px; color: rgba(255,255,255,.7)">
+<span>[ address ]</span>
+<span>[ phone ]</span>
+<span>[ email ]</span>
+<span>© 2026 Academia Liana Ungur</span>
+</footer>
+</section>
+
+<div data-ref="ball" class="ball" style="position: fixed; left: 0; top: 0; z-index: 6; width: 112px; height: 112px; pointer-events: none; will-change: transform">
+<div class="halo" aria-hidden="true" style="position: absolute; inset: -85%; border-radius: 50%; background: radial-gradient(circle, rgba(216,242,58,.5) 0%, rgba(216,242,58,.16) 36%, rgba(216,242,58,0) 62%); pointer-events: none"></div>
+<div class="float" style="position: absolute; inset: 0">
+<button class="ballbtn" data-click="toggleLit" data-label="ball" style="position: absolute; inset: 0; padding: 0; border: 0; background: transparent; border-radius: 50%">
+<div data-ref="roll" style="position: absolute; inset: 0">
+<img src="ball.webp" alt="" style="width: 100%; height: 100%; display: block; pointer-events: none">
+</div>
+<span aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 32% 26%, rgba(255,255,255,.5) 0%, rgba(255,255,255,0) 32%); mix-blend-mode: screen; pointer-events: none"></span>
+</button>
+</div>
+</div>
+
+</div>
+<script>
+
+const vis = (list) => Array.from(list).filter((e) => e.getClientRects().length > 0);
+class DCLogic {
+  constructor(props) { this.props = props; }
+  setState(u, cb) {
+    const patch = typeof u === 'function' ? u(this.state) : u;
+    this.state = Object.assign({}, this.state, patch);
+    applyState(this);
+    if (this.componentDidUpdate) this.componentDidUpdate();
+    if (cb) cb();
+  }
+}
+class Component extends DCLogic {
+  constructor(...a) {
+    super(...a);
+    this.state = { lang: 'en', lit: false };
+    this.t = { x: 0.54, y: 0.26, px: 0, py: 0, bx: 0, by: 0 };
+    this.c = { x: 0.54, y: 0.26, px: 0, py: 0, bx: 0, by: 0 };
+    this.b = null;
+    this.r = {};
+    this.inside = false;
+    this.raf = 0;
+    let s = 7;
+    const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    const pct = (v) => v.toFixed(1) + '%';
+    this.motes = Array.from({ length: 26 }, () => {
+      const z = (2 + rnd() * 4).toFixed(1) + 'px';
+      return { l: pct(36 + rnd() * 60), t: pct(20 + rnd() * 72), s: z, d: (7 + rnd() * 8).toFixed(1) + 's', dl: '-' + (rnd() * 14).toFixed(1) + 's' };
+    });
+    this.ticks = [];
+    for (let i = 0; i <= 120; i++) {
+      if (i === 60) continue;
+      const big = i % 12 === 0, mid = i % 6 === 0;
+      this.ticks.push({ l: (i / 120 * 100).toFixed(3) + '%', h: (big ? 18 : mid ? 11 : 6) + 'px', w: (big ? 2 : 1) + 'px', p: (i / 120).toFixed(4) });
+    }
+    this.hours = ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00'].map((t, i) => ({ t, l: (i * 20) + '%', p: (i / 5).toFixed(2) }));
+    this.wave = -0.12; this.shown = false; this.timers = []; this.plateOpen = false;
+    this.flashes = Array.from({ length: 12 }, () => ({ l: pct(4 + rnd() * 92), t: pct(36 + rnd() * 36), d: (7 + rnd() * 9).toFixed(1) + 's', dl: '-' + (rnd() * 16).toFixed(1) + 's' }));
+    const mk = (k) => (el) => { this.r[k] = el; if (el) { this.units = null; this.kick(); } };
+    this.refs = {};
+    ['root', 'hero', 'shadow', 'wrap', 'plate', 'mark', 'dots', 'dotsSvg', 'career', 'line', 'fill', 'prog', 'cta', 'ctaBtn', 'ball', 'roll', 'cue', 'crowd', 'fg', 'xray'].forEach((k) => { this.refs[k] = mk(k); });
+    this.onMove = (e) => {
+      if (!this.r.hero && e && e.currentTarget) this.r.hero = e.currentTarget;
+      const h = this.r.hero;
+      if (!h) return;
+      this.introOn = false;
+      const b = h.getBoundingClientRect();
+      const mx = e.clientX - b.left, my = e.clientY - b.top;
+      const x = mx / b.width, y = my / b.height;
+      let bx = 0, by = 0;
+      if (this.b) {
+        const dx = e.clientX - this.b.x, dy = e.clientY - this.b.y, d = Math.hypot(dx, dy);
+        const k = d < 300 ? (1 - d / 300) * 0.18 : 0;
+        bx = dx * k; by = dy * k;
+      }
+      this.t = { x, y, px: x * 2 - 1, py: y * 2 - 1, bx, by };
+      this.kick();
+    };
+    this.onEnter = (e) => { this.inside = true; this.onMove(e); this.radius(); };
+    this.onLeave = () => { this.inside = false; this.t = { ...this.t, px: 0, py: 0, bx: 0, by: 0 }; this.kick(); this.radius(); };
+    this.toggleLit = (e) => {
+      if (!this.r.hero && e && e.currentTarget) this.r.hero = e.currentTarget.closest('section');
+      this.introOn = false;
+      this.setState((st) => ({ lit: !st.lit }), () => this.radius());
+    };
+    this.setEn = () => this.setState({ lang: 'en' });
+    this.setRo = () => this.setState({ lang: 'ro' });
+    this.onScroll = () => this.kick();
+    this.onPlateMove = (e) => {
+      if (e.pointerType !== 'mouse' || this.reduce || !this.r.plate) return;
+      const b = this.r.plate.getBoundingClientRect();
+      this.dp = { x: e.clientX - b.left, y: e.clientY - b.top };
+      this.dotKick();
+    };
+    this.onPlateLeave = () => { this.dp = null; this.dotKick(); };
+    this.dotStep = (now) => this.dotFrame(now);
+    this.tick = () => this.frame();
+  }
+  componentDidMount() {
+    this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    window.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
+    window.addEventListener('resize', this.onScroll);
+    this.kick();
+    if (!this.reduce) this.introTimer = setTimeout(() => this.intro(), 1100);
+    const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!this.reduce && fine && window.innerWidth >= 900) this.vidTimer = setTimeout(() => {
+      const v = this.r.crowd;
+      if (!v) return;
+      v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.addEventListener('playing', () => { if (this.r.hero) this.r.hero.classList.add('vid'); }, { once: true });
+      v.src = 'crowd-loop.mp4';
+      this.vidReady = true; this.vidPlaying = false; this.kick();
+    }, 1500);
+  }
+  componentDidUpdate() { this.units = null; this.kick(); }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll, { capture: true });
+    window.removeEventListener('resize', this.onScroll);
+    cancelAnimationFrame(this.raf); clearTimeout(this.introTimer); clearTimeout(this.vidTimer); this.introOn = false; this.hidePlate(); cancelAnimationFrame(this.dotRaf);
+  }
+  kick() { if (!this.raf) this.raf = requestAnimationFrame(this.tick); }
+  intro() {
+    const h = this.r.hero;
+    if (!h || this.inside || this.state.lit) return;
+    if (h.getBoundingClientRect().top < -40) return;
+    this.introOn = true;
+    const pts = [[0.6, 0.82], [0.54, 0.27], [0.86, 0.5]];
+    const t0 = performance.now(), D = 2800;
+    h.style.setProperty('--r', Math.round((this.props.spot ?? 300) * 1.1) + 'px');
+    const step = (now) => {
+      if (!this.introOn) return;
+      const p = Math.min(1, (now - t0) / D);
+      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      const seg = e * 2, i = Math.min(1, Math.floor(seg)), f = seg - i;
+      const a = pts[i], c = pts[i + 1];
+      this.t.x = a[0] + (c[0] - a[0]) * f;
+      this.t.y = a[1] + (c[1] - a[1]) * f;
+      this.kick();
+      if (p < 1) requestAnimationFrame(step);
+      else { this.introOn = false; this.radius(); }
+    };
+    requestAnimationFrame(step);
+  }
+  radius() {
+    const h = this.r.hero;
+    if (!h) return;
+    const spot = this.props.spot ?? 300;
+    const r = this.state.lit ? '2600px' : this.spotOff ? '0px' : this.inside ? (h.clientWidth < 700 ? Math.round(spot * 0.65) : spot) + 'px' : '0px';
+    h.style.setProperty('--r', r);
+  }
+  cache() {
+    const R = this.r;
+    if (!R.root || !R.hero) return false;
+    this.units = {
+      hx: Array.from((R.fg || R.hero).querySelectorAll('.x, .xb')),
+      hx2: R.xray ? vis(R.xray.querySelectorAll('.x, .xb')) : [],
+      sw: R.plate ? vis(R.plate.querySelectorAll('.sw')) : [],
+      tk: R.plate ? vis(R.plate.querySelectorAll('.tk')).map((el) => ({ el, p: +el.dataset.p })) : [],
+      hr: R.plate ? vis(R.plate.querySelectorAll('.hr')).map((el) => ({ el, p: +el.dataset.p })) : [],
+      ring: R.plate ? R.plate.querySelector('.nowdot i') : null,
+      cw: vis(R.root.querySelectorAll('.cw')),
+      ti: vis(R.root.querySelectorAll('.ti')).map((el) => ({ el, parts: vis(el.querySelectorAll('.tp')) })),
+      cards: vis(R.root.querySelectorAll('.card'))
+    };
+    this.units.sw.forEach((el, i) => el.style.setProperty('--d', (380 + i * 60) + 'ms'));
+    if (R.plate) vis(R.plate.querySelectorAll('.typed')).forEach((el, i) => {
+      const n = el.textContent.length;
+      el.style.setProperty('--n', n); el.style.setProperty('--td', (n * 30) + 'ms');
+      el.style.setProperty('--tdl', (i > 0 ? 1800 : 460) + 'ms');
+    });
+    this.renderTicks();
+    return true;
+  }
+  frame() {
+    this.raf = 0;
+    const R = this.r;
+    if (!R.root || !R.hero || !R.ball || !R.wrap || !R.plate || !R.mark || !R.line || !R.career || !R.prog || !R.cta) return;
+    if (!this.units && !this.cache()) return;
+    const U = this.units;
+    const cl = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const ease = (v) => v * v * (3 - 2 * v);
+    const vw = window.innerWidth, vh = window.innerHeight, vc = Math.min(vh, 1100), mob = vw < 760;
+    if (this.vcSet !== vc) { R.root.style.setProperty('--vh', vc + 'px'); this.vcSet = vc; }
+    const anim = !this.reduce;
+    let moving = false;
+    const c = this.c, t = this.t;
+    for (const k in t) {
+      const f = k === 'bx' || k === 'by' ? 0.1 : 0.14;
+      c[k] += (t[k] - c[k]) * f;
+      if (Math.abs(t[k] - c[k]) > (k === 'bx' || k === 'by' ? 0.2 : 0.0005)) moving = true;
+    }
+    const h = R.hero;
+    h.style.setProperty('--x', (c.x * 100).toFixed(2) + '%');
+    h.style.setProperty('--y', (c.y * 100).toFixed(2) + '%');
+    h.style.setProperty('--px', c.px.toFixed(3));
+    h.style.setProperty('--py', c.py.toFixed(3));
+
+    const hr = h.getBoundingClientRect();
+    const hp = cl(-hr.top / (hr.height * 0.55));
+    const n = U.hx.length;
+    U.hx.forEach((el, i) => {
+      let l = anim ? ease(cl((hp - (i / n) * 0.5) / 0.3)) : 0;
+      const tf = l ? 'translate3d(0,' + (-l * 34).toFixed(1) + 'px,0)' : '', op = l ? (1 - l).toFixed(3) : '', fl = l > 0.02 ? 'blur(' + (l * 6).toFixed(1) + 'px)' : '';
+      [el, U.hx2[i]].forEach((e) => { if (!e) return; e.style.transform = tf; e.style.opacity = op; e.style.filter = fl; });
+    });
+    if (hp > 0.3 && this.state.lit && !this.autoOff) { this.autoOff = true; this.setState({ lit: false }, () => this.radius()); }
+    if (hp < 0.05) this.autoOff = false;
+    const off = hp > 0.25 && !this.state.lit;
+    if (off !== !!this.spotOff) { this.spotOff = off; this.radius(); }
+    if (R.shadow) R.shadow.style.opacity = (1 - cl(hp * 4)).toFixed(3);
+    if (R.cue) R.cue.style.opacity = (1 - cl(hp * 8)).toFixed(3);
+    if (this.vidReady && R.crowd) {
+      const play = hp < 0.8 && (this.inside || this.state.lit || this.introOn);
+      if (play !== this.vidPlaying) { this.vidPlaying = play; if (play) { const pr = R.crowd.play(); if (pr && pr.catch) pr.catch(() => {}); } else R.crowd.pause(); }
+    }
+
+    const sr = R.wrap.getBoundingClientRect();
+    const P = R.plate, plH = P.offsetHeight, plW = P.offsetWidth;
+    const OPEN0 = 60, OPEN = 320, HOLD = 700, CLOSE = 320;
+    const wrapH = plH + OPEN0 + OPEN + HOLD + CLOSE;
+    if (this.wrapH !== wrapH) { R.wrap.style.height = wrapH + 'px'; this.wrapH = wrapH; }
+    const pinTop = (vc - plH) / 2, ps = pinTop - sr.top;
+    let grow = 1;
+    if (anim) {
+      const go = ease(cl((ps - OPEN0) / OPEN)), gc = ease(cl((wrapH - plH - ps) / CLOSE));
+      grow = Math.min(go, gc);
+      const pr0 = P.getBoundingClientRect(), mr0 = R.mark.getBoundingClientRect();
+      const mx = mr0.left - pr0.left + mr0.width / 2, my = mr0.top - pr0.top + mr0.height / 2, mr = mr0.width / 2, k = 1 - grow;
+      const rad = mr + (32 - mr) * grow;
+      P.style.clipPath = 'inset(' + ((my - mr) * k).toFixed(1) + 'px ' + ((plW - mx - mr) * k).toFixed(1) + 'px ' + ((plH - my - mr) * k).toFixed(1) + 'px ' + ((mx - mr) * k).toFixed(1) + 'px round ' + rad.toFixed(1) + 'px)';
+    } else P.style.clipPath = 'none';
+    P.style.visibility = grow > 0.002 ? 'visible' : 'hidden';
+    const want = !anim || (this.plateOpen ? grow > 0.3 : grow > 0.6);
+    if (want !== this.plateOpen) { if (want) this.playPlate(); else this.hidePlate(); }
+
+    const lr = R.line.getBoundingClientRect();
+    if (R.fill) R.fill.style.transform = 'scaleY(' + cl((vh / 2 - lr.top) / Math.max(1, lr.height)).toFixed(4) + ')';
+    U.ti.forEach((it) => {
+      const r = it.el.getBoundingClientRect();
+      const inn = anim ? cl((vh * 0.9 - r.top) / (vh * 0.3)) : 1;
+      const out = anim ? cl((vh * 0.12 - r.bottom) / (vh * 0.2)) : 0;
+      it.parts.forEach((p, k) => {
+        const l = ease(cl(inn * 1.6 - k * 0.22));
+        const o = ease(cl(out * 1.6 - k * 0.22));
+        p.style.opacity = (l * (1 - o)).toFixed(3);
+        p.style.transform = 'translate3d(' + ((1 - l) * -26).toFixed(1) + 'px,' + (-o * 20).toFixed(1) + 'px,0)';
+      });
+    });
+    U.cards.forEach((el, k) => {
+      const r = el.getBoundingClientRect();
+      const l = anim ? ease(cl((vh * 0.95 - r.top) / (vh * 0.3) - k * 0.15)) : 1;
+      el.style.opacity = l.toFixed(3);
+      el.style.transform = l < 1 ? 'translate3d(0,' + ((1 - l) * 48).toFixed(1) + 'px,0)' : '';
+    });
+    const cr = R.cta.getBoundingClientRect();
+    const base = cl((vh * 0.9 - cr.top) / (vh * 0.55));
+    U.cw.forEach((el, j) => {
+      const l = anim ? ease(cl(base * 1.8 - j * 0.14)) : 1;
+      el.style.opacity = l.toFixed(3);
+      el.style.transform = l < 1 ? 'translate3d(0,' + ((1 - l) * 42).toFixed(1) + 'px,0)' : '';
+    });
+
+    const size = this.props.ballSize ?? 112, ms = mob ? 0.55 : 1;
+    const pr = R.prog.getBoundingClientRect();
+    const br = R.ctaBtn ? R.ctaBtn.getBoundingClientRect() : { left: vw / 2, width: 0, top: cr.top + vh * 0.6 };
+    const T = [
+      { x: vw * (mob ? 0.22 : 0.543) + c.px * -34 + c.bx, y: hr.top + hr.height * (mob ? 0.8 : 0.257) + c.py * -20 + c.by, s: ms },
+      (() => { const m = R.mark.getBoundingClientRect(); return { x: m.left + m.width / 2, y: m.top + m.height / 2, s: m.width / size }; })(),
+      { x: lr.left + lr.width / 2, y: vh * 0.5, s: (mob ? 0.6 : 0.4) * ms },
+      { x: vw * (mob ? 0.86 : 0.9), y: pr.top + (mob ? 70 : 120), s: 0.55 * ms },
+      { x: br.left + br.width / 2, y: br.top - size * 0.8 * ms * 0.5 - 20, s: 0.8 * ms }
+    ];
+    const rects = [hr, sr, R.career.getBoundingClientRect(), pr, cr];
+    let i = 0;
+    rects.forEach((r, k) => { if (r.top <= 1) i = k; });
+    const tt = i < rects.length - 1 ? cl((vh - rects[i].bottom) / vh) : 0;
+    const e = cl((tt - 0.15) / 0.7);
+    const es = ease(e);
+    const A = T[i], B = T[Math.min(i + 1, T.length - 1)];
+    const tx = A.x + (B.x - A.x) * es;
+    const ty = A.y + (B.y - A.y) * es - (anim && i < T.length - 1 ? Math.sin(Math.PI * es) * vh * 0.1 : 0);
+    const ts = A.s + (B.s - A.s) * es;
+    if (!this.b || !anim) this.b = { x: tx, y: ty, s: ts };
+    else {
+      this.b.x += (tx - this.b.x) * 0.18; this.b.y += (ty - this.b.y) * 0.18; this.b.s += (ts - this.b.s) * 0.18;
+      if (Math.abs(tx - this.b.x) > 0.3 || Math.abs(ty - this.b.y) > 0.3 || Math.abs(ts - this.b.s) > 0.002) moving = true;
+    }
+    R.ball.style.transform = 'translate3d(' + (this.b.x - size / 2).toFixed(1) + 'px,' + (this.b.y - size / 2).toFixed(1) + 'px,0) scale(' + this.b.s.toFixed(3) + ')';
+    const scrolled = -R.root.getBoundingClientRect().top;
+    if (R.roll) R.roll.style.transform = 'rotate(' + (scrolled * 0.3).toFixed(1) + 'deg)';
+    const live = i === 0 && e < 0.15;
+    if (live !== this.live) { R.ball.classList.toggle('live', live); this.live = live; }
+    if (moving || this.introOn) this.kick();
+  }
+  playPlate() {
+    const P = this.r.plate;
+    if (!P) return;
+    this.plateOpen = true;
+    P.classList.add('open');
+    if (this.reduce) { this.shown = true; this.wave = 1.12; this.renderTicks(); return; }
+    this.timers.push(setTimeout(() => this.runWave(1600, (t) => t, () => { this.shown = true; this.wave = 1.12; this.renderTicks(); this.loopWave(); }), 1750));
+    this.twI = setInterval(() => {
+      const b = this.r.ball;
+      if (!b || !this.plateOpen) return;
+      b.classList.remove('tw'); void b.offsetWidth; b.classList.add('tw');
+    }, 4000);
+  }
+  hidePlate() {
+    this.plateOpen = false;
+    (this.timers || []).forEach(clearTimeout); this.timers = [];
+    clearInterval(this.twI); cancelAnimationFrame(this.waveRaf); this.waveRaf = 0;
+    if (this.r && this.r.plate) this.r.plate.classList.remove('open');
+    if (this.r && this.r.ball) this.r.ball.classList.remove('tw');
+    this.shown = false; this.wave = -0.12; this.renderTicks();
+  }
+  runWave(dur, fn, done) {
+    cancelAnimationFrame(this.waveRaf);
+    const t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / dur);
+      this.wave = -0.12 + 1.24 * fn(t);
+      this.renderTicks();
+      if (t < 1) this.waveRaf = requestAnimationFrame(step);
+      else { this.waveRaf = 0; done && done(); }
+    };
+    this.waveRaf = requestAnimationFrame(step);
+  }
+  loopWave() {
+    this.timers.push(setTimeout(() => {
+      if (!this.plateOpen) return;
+      this.runWave(1600, (t) => -(Math.cos(Math.PI * t) - 1) / 2, () => this.loopWave());
+    }, 3600));
+  }
+  renderTicks() {
+    const U = this.units;
+    if (!U || !U.tk) return;
+    const w = this.wave, cl = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const crest = (p) => { const d = Math.abs(w - p) / 0.06; return d >= 1 ? 0 : 0.5 + 0.5 * Math.cos(Math.PI * d); };
+    const reveal = (p) => (this.shown ? 1 : cl((w - p + 0.03) / 0.03));
+    U.tk.forEach((t) => {
+      const r = reveal(t.p), c = crest(t.p);
+      t.el.style.opacity = (r * (0.35 + 0.4 * c)).toFixed(3);
+      t.el.style.transform = 'scaleY(' + ((0.2 + 0.8 * r) * (1 + 0.5 * c)).toFixed(3) + ')';
+    });
+    U.hr.forEach((h) => { h.el.style.opacity = reveal(h.p).toFixed(3); });
+    if (U.ring) {
+      const tt = (w - 0.5) / 0.22;
+      U.ring.style.transform = 'scale(' + (1 + 2.2 * cl(tt)).toFixed(3) + ')';
+      U.ring.style.opacity = tt > 0 && tt < 1 ? (0.6 * (1 - tt)).toFixed(3) : '0';
+    }
+  }
+  dotKick() { if (!this.dotRaf) { this.dotLast = performance.now(); this.dotRaf = requestAnimationFrame(this.dotStep); } }
+  dotFrame(now) {
+    this.dotRaf = 0;
+    const P = this.r.plate, cv = this.r.dots, svg = this.r.dotsSvg;
+    if (!P || !cv) return;
+    const w = P.clientWidth, h = P.clientHeight, cols = Math.ceil(w / 48), rows = Math.ceil(h / 48), N = cols * rows;
+    if (!this.ds || this.ds.length !== N) { this.ds = new Float32Array(N).fill(1); this.dv = new Float32Array(N); }
+    const dt = Math.min(32, now - this.dotLast) / 1000;
+    this.dotLast = now;
+    let moving = false;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const n = j * cols + i, x = 25.5 + i * 48, y = 25.5 + j * 48;
+      let tg = 1;
+      if (this.dp) { const d = Math.hypot(x - this.dp.x, y - this.dp.y); if (d < 120) { const f = 1 - (d / 120) ** 2; tg = 1 + 1.4 * f * f; } }
+      this.dv[n] += (170 * (tg - this.ds[n]) - 11 * this.dv[n]) * dt;
+      this.ds[n] += this.dv[n] * dt;
+      if (Math.abs(this.ds[n] - 1) > 0.002 || Math.abs(this.dv[n]) > 0.002) moving = true;
+    }
+    const dpr = Math.min(2, window.devicePixelRatio || 1), ctx = cv.getContext('2d');
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    if (moving) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = 'rgba(255,247,239,.3)';
+      ctx.beginPath();
+      for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = 25.5 + i * 48, y = 25.5 + j * 48, r = 1.5 * this.ds[j * cols + i]; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); }
+      ctx.fill();
+      if (svg) svg.style.visibility = 'hidden';
+      this.dotRaf = requestAnimationFrame(this.dotStep);
+    } else if (svg) svg.style.visibility = '';
+  }
+  renderVals() {
+    const en = this.state.lang === 'en', lit = this.state.lit;
+    const label = en ? (lit ? 'Back to white' : 'Light up the stadium') : (lit ? 'Înapoi la alb' : 'Aprinde stadionul');
+    return {
+      rootRef: this.refs.root, heroRef: this.refs.hero, shadowRef: this.refs.shadow,
+      wrapRef: this.refs.wrap, plateRef: this.refs.plate, markRef: this.refs.mark, dotsRef: this.refs.dots, dotsSvgRef: this.refs.dotsSvg,
+      onPlateMove: this.onPlateMove, onPlateLeave: this.onPlateLeave, ticks: this.ticks, hours: this.hours, nowLabel: en ? 'now' : 'acum', scrollLabel: en ? '[ scroll ]' : '[ derulează ]', cueRef: this.refs.cue, crowdRef: this.refs.crowd, fgRef: this.refs.fg, xrayRef: this.refs.xray,
+      careerRef: this.refs.career, lineRef: this.refs.line, fillRef: this.refs.fill, progRef: this.refs.prog,
+      ctaRef: this.refs.cta, ctaBtnRef: this.refs.ctaBtn, ballRef: this.refs.ball, rollRef: this.refs.roll,
+      onMove: this.onMove, onEnter: this.onEnter, onLeave: this.onLeave,
+      toggleLit: this.toggleLit, setEn: this.setEn, setRo: this.setRo,
+      motes: this.motes, flashes: this.flashes,
+      ballSize: this.props.ballSize ?? 112,
+      heroCls: lit ? 'hero lit' : 'hero',
+      isEn: en, isRo: !en,
+      enPressed: en ? 'true' : 'false', roPressed: en ? 'false' : 'true',
+      litLabel: label, ballLabel: label
+    };
+  }
+}
+
+const LABELS = {
+  en: { lit: ['Light up the stadium', 'Back to white'], now: 'now', scroll: '[ scroll ]' },
+  ro: { lit: ['Aprinde stadionul', 'Înapoi la alb'], now: 'acum', scroll: '[ derulează ]' }
+};
+function applyState(c) {
+  const { lang, lit } = c.state, L = LABELS[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.lang = lang;
+  if (c.r.hero) c.r.hero.classList.toggle('lit', lit);
+  document.querySelectorAll('[data-text="litLabel"]').forEach((e) => { e.textContent = L.lit[lit ? 1 : 0]; });
+  document.querySelectorAll('[data-text="nowLabel"]').forEach((e) => { e.textContent = L.now; });
+  document.querySelectorAll('[data-text="scrollLabel"]').forEach((e) => { e.textContent = L.scroll; });
+  document.querySelectorAll('[data-label="ball"]').forEach((e) => { e.setAttribute('aria-label', L.lit[lit ? 1 : 0]); });
+  document.querySelectorAll('[data-pressed]').forEach((e) => { e.setAttribute('aria-pressed', String(e.dataset.pressed === lang)); });
+  document.querySelectorAll('[data-onlang]').forEach((e) => { e.dataset.on = String(e.dataset.onlang === lang); });
+  const btn = document.querySelector('[data-lang="' + lang + '"] [data-ref="ctaBtn"]');
+  if (btn) c.r.ctaBtn = btn;
+  try { localStorage.setItem('alu-lang', lang); } catch (e) {}
+}
+(function boot() {
+  const c = new Component({ spot: 300, ballSize: 112 });
+  let lang = 'en';
+  try { lang = localStorage.getItem('alu-lang') || ''; } catch (e) { lang = ''; }
+  if (lang !== 'en' && lang !== 'ro') lang = (navigator.languages || [navigator.language || 'en']).some((l) => /^ro\b/i.test(l)) ? 'ro' : 'en';
+  c.state = Object.assign({}, c.state, { lang });
+  document.querySelectorAll('[data-ref]').forEach((el) => { const f = c.refs[el.dataset.ref]; if (f && !(el.closest('[data-lang]') && el.dataset.ref === 'ctaBtn')) f(el); });
+  ['pointermove', 'pointerenter', 'pointerleave', 'click'].forEach((type) => {
+    document.querySelectorAll('[data-' + type + ']').forEach((el) => {
+      const name = el.dataset[type];
+      el.addEventListener(type, (e) => { if (typeof c[name] === 'function') c[name](e); });
+    });
+  });
+  applyState(c);
+  c.units = null;
+  c.componentDidMount();
+})();
+</script>
+</body>
+</html>
