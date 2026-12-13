@@ -76,6 +76,27 @@ html[data-lang=en] [data-lang=ro],html[data-lang=ro] [data-lang=en]{display:none
 .bol h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em;color:#fff7ef}
 .bol p{margin:4px 0 0;font-size:15px;line-height:1.5;color:rgba(255,247,239,.68)}
 @media (max-width:760px){.bcard{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"head" "stage" "list";min-height:0;padding:28px 20px 8px;border-radius:24px}.bstage{min-height:320px;margin:4px -20px 0}.bstage.nobrain{min-height:0}.bol{margin-top:0}.blede{font-size:16px}.bol li{grid-template-columns:48px minmax(0,1fr)}}
+/* scroll-down arrow: fixed bottom-right (thumb reach on phones), lime arrow sliding down on ink, a pulse ring every few seconds,
+   and a thin ring that fills with reading progress. Fades away once the booking section arrives. */
+.sdown{position:fixed;right:24px;bottom:42px;z-index:5;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#121316;color:#d8f23a;cursor:pointer;box-shadow:0 0 22px rgba(216,242,58,.3),0 8px 22px rgba(18,19,22,.22);transition:opacity .5s,translate .6s cubic-bezier(.3,1.3,.5,1),scale .5s cubic-bezier(.3,1.45,.5,1),background .3s,color .3s,box-shadow .3s;-webkit-tap-highlight-color:transparent}
+.sdown::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid #d8f23a;opacity:0;pointer-events:none;animation:sd-ping 3.2s cubic-bezier(.2,.6,.3,1) 1.4s infinite}
+.sdown:focus-visible{outline:2px solid #d8f23a;outline-offset:3px}
+.sd-ring{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg;fill:none;stroke-width:1.5;pointer-events:none}
+.sd-track{stroke:rgba(216,242,58,.22)}.sd-prog{stroke:#d8f23a;stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round;transition:stroke .3s}
+.sd-arrow{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;border-radius:50%;pointer-events:none}
+.sd-arrow svg{grid-area:1/1;width:13px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(216,242,58,.75));animation:sd-out 2s cubic-bezier(.6,0,.3,1) infinite}
+.sd-arrow svg + svg{animation-name:sd-in}
+/* relay: the resting arrow slides out the bottom as the next one slides in from the top, so one is always showing */
+@keyframes sd-out{0%,50%{transform:translateY(0);opacity:1}85%,100%{transform:translateY(24px);opacity:0}}
+@keyframes sd-in{0%,50%{transform:translateY(-24px);opacity:0}85%,100%{transform:translateY(0);opacity:1}}
+@keyframes sd-ping{0%{opacity:.75;scale:1}45%,100%{opacity:0;scale:1.65}}
+@media (hover:hover){.sdown:hover{background:#d8f23a;color:#121316;scale:1.06;box-shadow:0 0 30px rgba(216,242,58,.55),0 8px 22px rgba(18,19,22,.22)}.sdown:hover .sd-prog{stroke:#121316}.sdown:hover .sd-arrow svg{filter:none}}
+.sdown:active{scale:.94}
+.sd-label{position:absolute;left:50%;top:100%;margin-top:7px;translate:-50% 0;font-size:10px;line-height:1;letter-spacing:.06em;white-space:nowrap;color:rgba(18,19,22,.58);transition:color .35s,opacity .35s}
+.sd-label.ondark{color:rgba(255,247,239,.72)}.sd-label.mixed{opacity:0}
+.sdown.gone{opacity:0;translate:0 16px;scale:.8;pointer-events:none}.sdown.gone::after{animation:none}
+@media (max-width:760px){.sdown{right:14px;bottom:calc(34px + env(safe-area-inset-bottom,0px));width:42px;height:42px}}
+@media (prefers-reduced-motion:reduce){.sdown::after,.sd-arrow svg{animation:none}.sd-arrow svg + svg{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.185.0/build/three.module.min.js"}}</script>
 </head>
@@ -591,6 +612,12 @@ html[data-lang=en] [data-lang=ro],html[data-lang=ro] [data-lang=en]{display:none
 </div>
 </div>
 
+<button data-ref="down" data-aria="down" class="sdown" type="button">
+<svg class="sd-ring" viewBox="0 0 46 46" aria-hidden="true"><circle class="sd-track" cx="23" cy="23" r="22" pathLength="100"></circle><circle class="sd-prog" cx="23" cy="23" r="22" pathLength="100"></circle></svg>
+<span class="sd-arrow" aria-hidden="true"><svg viewBox="0 0 13 18"><path d="M6.5 1v15.5M1 11l5.5 5.5L12 11"></path></svg><svg viewBox="0 0 13 18"><path d="M6.5 1v15.5M1 11l5.5 5.5L12 11"></path></svg></span>
+<span class="sd-label mono" data-text="downLabel" aria-hidden="true"></span>
+</button>
+
 </div>
 <script>
 
@@ -633,7 +660,7 @@ class Component extends DCLogic {
     this.flashes = Array.from({ length: 12 }, () => ({ l: pct(4 + rnd() * 92), t: pct(36 + rnd() * 36), d: (7 + rnd() * 9).toFixed(1) + 's', dl: '-' + (rnd() * 16).toFixed(1) + 's' }));
     const mk = (k) => (el) => { this.r[k] = el; if (el) { this.units = null; this.kick(); } };
     this.refs = {};
-    ['root', 'hero', 'shadow', 'wrap', 'plate', 'mark', 'dots', 'dotsSvg', 'career', 'line', 'fill', 'prog', 'cta', 'ctaBtn', 'ball', 'roll', 'cue', 'crowd', 'fg', 'xray', 'brain', 'bcard'].forEach((k) => { this.refs[k] = mk(k); });
+    ['root', 'hero', 'shadow', 'wrap', 'plate', 'mark', 'dots', 'dotsSvg', 'career', 'line', 'fill', 'prog', 'cta', 'ctaBtn', 'ball', 'roll', 'cue', 'crowd', 'fg', 'xray', 'brain', 'bcard', 'down'].forEach((k) => { this.refs[k] = mk(k); });
     this.onMove = (e) => {
       if (!this.r.hero && e && e.currentTarget) this.r.hero = e.currentTarget;
       const h = this.r.hero;
@@ -847,7 +874,38 @@ class Component extends DCLogic {
       el.style.transform = l < 1 ? 'translate3d(0,' + ((1 - l) * 28).toFixed(1) + 'px,0)' : '';
     });
     const cr = R.cta.getBoundingClientRect();
-    const base = cl((vh * 0.9 - cr.top) / (vh * 0.55));
+    if (R.down) {
+      // ring = how far through the page; the arrow bows out once the booking section is in view
+      const max = document.documentElement.scrollHeight - vh, p = max > 0 ? cl(window.scrollY / max) : 1;
+      if (!this.downProg) this.downProg = R.down.querySelector('.sd-prog');
+      if (this.downProg) this.downProg.style.strokeDashoffset = (100 - p * 100).toFixed(2);
+      const gone = cr.top < vh * 0.6;
+      if (gone !== this.downGone) { this.downGone = gone; R.down.classList.toggle('gone', gone); }
+      // the label under the arrow reads dark on light sections and light on dark ones (lit stadium,
+      // story plate, brain card): look at the first solid background behind each end of it. While it
+      // sits across an edge between the two, it fades out rather than showing half-invisible.
+      if (!this.downLab) this.downLab = R.down.querySelector('.sd-label');
+      const lab = this.downLab;
+      if (lab && !gone) {
+        const darkAt = (x, y) => {
+          for (const el of document.elementsFromPoint(x, y)) {
+            if (R.down.contains(el) || R.ball.contains(el)) continue;
+            if (R.hero.contains(el)) return !!this.state.lit;
+            const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+            if (m && (m.length < 4 || +m[3] > 0.5)) return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255 < 0.5;
+          }
+          return false;
+        };
+        const lr2 = lab.getBoundingClientRect(), y = lr2.top + lr2.height / 2;
+        const a = darkAt(lr2.left + 2, y), z = darkAt(lr2.right - 2, y), tone = a !== z ? 'mixed' : a ? 'dark' : 'light';
+        if (tone !== this.downTone) {
+          this.downTone = tone;
+          lab.classList.toggle('mixed', tone === 'mixed');
+          if (tone !== 'mixed') lab.classList.toggle('ondark', tone === 'dark');
+        }
+      }
+    }
+    const base =cl((vh * 0.9 - cr.top) / (vh * 0.55));
     U.cw.forEach((el, j) => {
       const l = anim ? ease(cl(base * 1.8 - j * 0.14)) : 1;
       el.style.opacity = l.toFixed(3);
@@ -1010,8 +1068,8 @@ class Component extends DCLogic {
 }
 
 const LABELS = {
-  en: { lit: ['Light up the stadium', 'Back to white'], now: 'now', scroll: '[ scroll ]' },
-  ro: { lit: ['Aprinde stadionul', 'Înapoi la alb'], now: 'acum', scroll: '[ derulează ]' }
+  en: { lit: ['Light up the stadium', 'Back to white'], now: 'now', scroll: '[ scroll ]', down: 'Scroll down', downShort: 'scroll' },
+  ro: { lit: ['Aprinde stadionul', 'Înapoi la alb'], now: 'acum', scroll: '[ derulează ]', down: 'Derulează în jos', downShort: 'scroll' }
 };
 function applyState(c) {
   const { lang, lit } = c.state, L = LABELS[lang];
@@ -1022,6 +1080,8 @@ function applyState(c) {
   document.querySelectorAll('[data-text="nowLabel"]').forEach((e) => { e.textContent = L.now; });
   document.querySelectorAll('[data-text="scrollLabel"]').forEach((e) => { e.textContent = L.scroll; });
   document.querySelectorAll('[data-label="ball"]').forEach((e) => { e.setAttribute('aria-label', L.lit[lit ? 1 : 0]); });
+  document.querySelectorAll('[data-aria="down"]').forEach((e) => { e.setAttribute('aria-label', L.down); e.title = L.down; });
+  document.querySelectorAll('[data-text="downLabel"]').forEach((e) => { e.textContent = L.downShort; });
   document.querySelectorAll('[data-pressed]').forEach((e) => { e.setAttribute('aria-pressed', String(e.dataset.pressed === lang)); });
   document.querySelectorAll('[data-onlang]').forEach((e) => { e.dataset.on = String(e.dataset.onlang === lang); });
   const btn = document.querySelector('div[data-lang="' + lang + '"] [data-ref="ctaBtn"]');
@@ -1031,6 +1091,13 @@ function applyState(c) {
 // Button effects (lime fill swipe + arrows + running ring; ring on the stadium button).
 // Mouse: on hover. Touch: plays on tap, and in-page links wait a beat so it is seen before the jump.
 // Each hero button has a copy in the spotlight layer (xray); the copy mirrors the real one.
+// Scroll-down arrow: each press moves the page on by most of a screen.
+function wireScrollArrow() {
+  const b = document.querySelector('[data-ref="down"]');
+  if (!b) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  b.addEventListener('click', () => window.scrollBy({ top: Math.round(window.innerHeight * 0.85), behavior: reduce ? 'auto' : 'smooth' }));
+}
 function wireButtons() {
   const pick = (root) => (root ? Array.from(root.querySelectorAll('.lime, .ghost:not(.seg)')) : []);
   const fg = pick(document.querySelector('[data-ref="fg"]')), xr = pick(document.querySelector('[data-ref="xray"]'));
@@ -1072,6 +1139,7 @@ function wireButtons() {
   c.units = null;
   c.componentDidMount();
   wireButtons();
+  wireScrollArrow();
 })();
 </script>
 <script type="module">
