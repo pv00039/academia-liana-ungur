@@ -60,7 +60,24 @@ body{margin:0;background:#f4f4f1;font-family:Inter,system-ui,-apple-system,sans-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.drift{transform:scale(1.05)!important}.mote,.flash{display:none}.plate{visibility:visible}.cue{opacity:1}.lime.on{scale:1}}
 [data-lang]{display:contents}
 html[data-lang=en] [data-lang=ro],html[data-lang=ro] [data-lang=en]{display:none!important}
+/* tennis & the brain: dark card in the story plate's shape, 3D brain on the right (below the title on phones) */
+.bcard{position:relative;max-width:1280px;margin:0 auto;box-sizing:border-box;border-radius:32px;overflow:hidden;background:#121316;color:#fff7ef;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;grid-template-areas:"head stage" "list stage";column-gap:clamp(24px,4vw,64px);padding:clamp(32px,4.5vw,64px);min-height:620px}
+.bdots{position:absolute;inset:0;width:100%;height:100%;color:rgba(255,247,239,.08);pointer-events:none}
+.bhead{grid-area:head;position:relative;z-index:1}.blist{grid-area:list;position:relative;z-index:1;align-self:end}
+.bstage{grid-area:stage;position:relative;min-height:440px;margin:calc(-1 * clamp(32px,4.5vw,64px)) calc(-1 * clamp(32px,4.5vw,64px)) calc(-1 * clamp(32px,4.5vw,64px)) 0}
+.bstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bglow{position:absolute;left:50%;top:50%;width:min(80%,520px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(216,242,58,.12) 0%,rgba(194,80,43,.07) 38%,rgba(18,19,22,0) 68%);pointer-events:none}
+.blabel{margin:0;font-size:13px;color:rgba(255,247,239,.6)}
+.bh2{margin:18px 0 0;font-size:clamp(34px,4.4vw,64px);line-height:1.02;font-weight:600;letter-spacing:-.03em;color:#fff7ef}.bh2 .serif{color:#d8f23a}
+.blede{margin:16px 0 0;font-size:17px;line-height:1.55;color:rgba(255,247,239,.72);max-width:40ch}
+.bol{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid rgba(255,247,239,.14)}
+.bol li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid rgba(255,247,239,.14)}
+.bol .mono{font-size:12px;line-height:1.9;color:#d8f23a}
+.bol h3{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em;color:#fff7ef}
+.bol p{margin:4px 0 0;font-size:15px;line-height:1.5;color:rgba(255,247,239,.68)}
+@media (max-width:760px){.bcard{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"head" "stage" "list";min-height:0;padding:28px 20px 8px;border-radius:24px}.bstage{min-height:320px;margin:4px -20px 0}.bstage.nobrain{min-height:0}.bol{margin-top:0}.blede{font-size:16px}.bol li{grid-template-columns:48px minmax(0,1fr)}}
 </style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.185.0/build/three.module.min.js"}}</script>
 </head>
 <body>
 <div data-ref="root" style="position: relative; overflow-x: clip; background: #f4f4f1">
@@ -165,7 +182,7 @@ html[data-lang=en] [data-lang=ro],html[data-lang=ro] [data-lang=en]{display:none
 
 <div data-lang="en">
 <div style="display: flex; flex-direction: column; gap: 24px">
-<p class="muted lede" style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 36ch"><span class="x">A</span> <span class="x">tennis</span> <span class="x">academy</span> <span class="x">built</span> <span class="x">on</span> <span class="x">the</span> <span class="x">professional</span> <span class="x">career</span> <span class="x">of</span> <span class="x">Liana</span> <span class="x">Ungur,</span> <span class="x">former</span> <span class="x">WTA</span> <span class="x">player</span> <span class="x">from</span> <span class="x">Romania.</span></p>
+<p class="muted lede" style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 36ch"><span class="x">A</span> <span class="x">tennis</span> <span class="x">academy</span> <span class="x">built</span> <span class="x">on</span> <span class="x">the</span> <span class="x">experience</span> <span class="x">and</span> <span class="x">high-performance</span> <span class="x">career</span> <span class="x">of</span> <span class="x">Liana</span> <span class="x">Ungur,</span> <span class="x">former</span> <span class="x">professional</span> <span class="x">tennis</span> <span class="x">player</span> <span class="x">on</span> <span class="x">the</span> <span class="x">WTA</span> <span class="x">tour.</span></p>
 <div class="ink xb stats" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 1px solid currentColor; padding-top: 16px; max-width: 520px">
 <div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">157</span><span class="muted" style="font-size: 13px; line-height: 1.35">WTA career-high singles ranking, 2010</span></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">346</span><span class="muted" style="font-size: 13px; line-height: 1.35">professional singles match wins</span></div>
@@ -181,7 +198,7 @@ html[data-lang=en] [data-lang=ro],html[data-lang=ro] [data-lang=en]{display:none
 
 <div data-lang="ro">
 <div style="display: flex; flex-direction: column; gap: 24px">
-<p class="muted lede" style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 36ch"><span class="x">O</span> <span class="x">academie</span> <span class="x">de</span> <span class="x">tenis</span> <span class="x">construită</span> <span class="x">pe</span> <span class="x">cariera</span> <span class="x">profesionistă</span> <span class="x">a</span> <span class="x">Lianei</span> <span class="x">Ungur,</span> <span class="x">fostă</span> <span class="x">jucătoare</span> <span class="x">WTA</span> <span class="x">din</span> <span class="x">România.</span></p>
+<p class="muted lede" style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 36ch"><span class="x">O</span> <span class="x">academie</span> <span class="x">de</span> <span class="x">tenis</span> <span class="x">clădită</span> <span class="x">pe</span> <span class="x">experiența</span> <span class="x">și</span> <span class="x">cariera</span> <span class="x">de</span> <span class="x">performanță</span> <span class="x">a</span> <span class="x">Lianei</span> <span class="x">Ungur,</span> <span class="x">fostă</span> <span class="x">jucătoare</span> <span class="x">profesionistă</span> <span class="x">de</span> <span class="x">tenis</span> <span class="x">în</span> <span class="x">circuitul</span> <span class="x">WTA.</span></p>
 <div class="ink xb stats" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 1px solid currentColor; padding-top: 16px; max-width: 520px">
 <div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">157</span><span class="muted" style="font-size: 13px; line-height: 1.35">cel mai bun clasament WTA la simplu, 2010</span></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">346</span><span class="muted" style="font-size: 13px; line-height: 1.35">victorii în meciuri de simplu ca profesionistă</span></div>
@@ -236,7 +253,7 @@ html[data-lang=en] [data-lang=ro],html[data-lang=ro] [data-lang=en]{display:none
 
 <div data-lang="en">
 <div style="display: flex; flex-direction: column; gap: 24px">
-<div class="mutedw lede" style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 36ch"><span class="x">A</span> <span class="x">tennis</span> <span class="x">academy</span> <span class="x">built</span> <span class="x">on</span> <span class="x">the</span> <span class="x">professional</span> <span class="x">career</span> <span class="x">of</span> <span class="x">Liana</span> <span class="x">Ungur,</span> <span class="x">former</span> <span class="x">WTA</span> <span class="x">player</span> <span class="x">from</span> <span class="x">Romania.</span></div>
+<div class="mutedw lede" style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 36ch"><span class="x">A</span> <span class="x">tennis</span> <span class="x">academy</span> <span class="x">built</span> <span class="x">on</span> <span class="x">the</span> <span class="x">experience</span> <span class="x">and</span> <span class="x">high-performance</span> <span class="x">career</span> <span class="x">of</span> <span class="x">Liana</span> <span class="x">Ungur,</span> <span class="x">former</span> <span class="x">professional</span> <span class="x">tennis</span> <span class="x">player</span> <span class="x">on</span> <span class="x">the</span> <span class="x">WTA</span> <span class="x">tour.</span></div>
 <div class="inkw xb stats" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 1px solid currentColor; padding-top: 16px; max-width: 520px">
 <div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">157</span><span class="mutedw" style="font-size: 13px; line-height: 1.35">WTA career-high singles ranking, 2010</span></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">346</span><span class="mutedw" style="font-size: 13px; line-height: 1.35">professional singles match wins</span></div>
@@ -252,7 +269,7 @@ html[data-lang=en] [data-lang=ro],html[data-lang=ro] [data-lang=en]{display:none
 
 <div data-lang="ro">
 <div style="display: flex; flex-direction: column; gap: 24px">
-<div class="mutedw lede" style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 36ch"><span class="x">O</span> <span class="x">academie</span> <span class="x">de</span> <span class="x">tenis</span> <span class="x">construită</span> <span class="x">pe</span> <span class="x">cariera</span> <span class="x">profesionistă</span> <span class="x">a</span> <span class="x">Lianei</span> <span class="x">Ungur,</span> <span class="x">fostă</span> <span class="x">jucătoare</span> <span class="x">WTA</span> <span class="x">din</span> <span class="x">România.</span></div>
+<div class="mutedw lede" style="margin: 0; font-size: 18px; line-height: 1.5; max-width: 36ch"><span class="x">O</span> <span class="x">academie</span> <span class="x">de</span> <span class="x">tenis</span> <span class="x">clădită</span> <span class="x">pe</span> <span class="x">experiența</span> <span class="x">și</span> <span class="x">cariera</span> <span class="x">de</span> <span class="x">performanță</span> <span class="x">a</span> <span class="x">Lianei</span> <span class="x">Ungur,</span> <span class="x">fostă</span> <span class="x">jucătoare</span> <span class="x">profesionistă</span> <span class="x">de</span> <span class="x">tenis</span> <span class="x">în</span> <span class="x">circuitul</span> <span class="x">WTA.</span></div>
 <div class="inkw xb stats" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 1px solid currentColor; padding-top: 16px; max-width: 520px">
 <div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">157</span><span class="mutedw" style="font-size: 13px; line-height: 1.35">cel mai bun clasament WTA la simplu, 2010</span></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><span class="serif" style="font-size: 46px; line-height: 0.9">346</span><span class="mutedw" style="font-size: 13px; line-height: 1.35">victorii în meciuri de simplu ca profesionistă</span></div>
@@ -282,11 +299,11 @@ html[data-lang=en] [data-lang=ro],html[data-lang=ro] [data-lang=en]{display:none
 <div style="position: relative; height: 100%; box-sizing: border-box; padding: 32px clamp(20px, 4vw, 56px) 26px; display: flex; flex-direction: column; align-items: center; text-align: center">
 <div data-lang="en">
 <p class="mono" style="margin: 0; font-size: 13px; color: rgba(255,247,239,.75)"><span class="typed">[ the story ]</span></p>
-<p style="margin: 22px 0 0; font-size: clamp(24px, 3.2vw, 46px); line-height: 1.14; font-weight: 600; letter-spacing: -0.03em; max-width: 1120px"><span class="sw">From</span> <span class="sw">the</span> <span class="sw em serif">clay courts</span> <span class="sw">of</span> <span class="sw">Romania</span> <span class="sw">to</span> <span class="sw">the</span> <span class="sw">WTA</span> <span class="sw">tour,</span> <span class="sw">Liana</span> <span class="sw">Ungur</span> <span class="sw">spent</span> <span class="sw">more</span> <span class="sw">than</span> <span class="sw">a</span> <span class="sw">decade</span> <span class="sw">competing</span> <span class="sw">with</span> <span class="sw">the</span> <span class="sw">best.</span> <span class="sw">Now</span> <span class="sw">that</span> <span class="sw">experience</span> <span class="sw">is</span> <span class="sw em serif">yours,</span> <span class="sw">one</span> <span class="sw">lesson</span> <span class="sw">at</span> <span class="sw">a</span> <span class="sw">time.</span></p>
+<p style="margin: 22px 0 0; font-size: clamp(24px, 3.2vw, 46px); line-height: 1.14; font-weight: 600; letter-spacing: -0.03em; max-width: 1120px"><span class="sw">From</span> <span class="sw">the</span> <span class="sw em serif">clay courts</span> <span class="sw">of</span> <span class="sw">Romania</span> <span class="sw">to</span> <span class="sw">the</span> <span class="sw">WTA</span> <span class="sw">tour,</span> <span class="sw">Liana</span> <span class="sw">Ungur</span> <span class="sw">spent</span> <span class="sw">more</span> <span class="sw">than</span> <span class="sw">a</span> <span class="sw">decade</span> <span class="sw">competing</span> <span class="sw">at</span> <span class="sw">the</span> <span class="sw">highest</span> <span class="sw">level.</span> <span class="sw">Now</span> <span class="sw">that</span> <span class="sw">experience</span> <span class="sw">is</span> <span class="sw em serif">yours,</span> <span class="sw">one</span> <span class="sw">lesson</span> <span class="sw">at</span> <span class="sw">a</span> <span class="sw">time.</span></p>
 </div>
 <div data-lang="ro">
 <p class="mono" style="margin: 0; font-size: 13px; color: rgba(255,247,239,.75)"><span class="typed">[ povestea ]</span></p>
-<p style="margin: 22px 0 0; font-size: clamp(24px, 3.2vw, 46px); line-height: 1.14; font-weight: 600; letter-spacing: -0.03em; max-width: 1120px"><span class="sw">De</span> <span class="sw">pe</span> <span class="sw">terenurile</span> <span class="sw">de</span> <span class="sw em serif">zgură</span> <span class="sw">din</span> <span class="sw">România</span> <span class="sw">până</span> <span class="sw">în</span> <span class="sw">circuitul</span> <span class="sw">WTA,</span> <span class="sw">Liana</span> <span class="sw">Ungur</span> <span class="sw">a</span> <span class="sw">concurat</span> <span class="sw">peste</span> <span class="sw">un</span> <span class="sw">deceniu</span> <span class="sw">cu</span> <span class="sw">cele</span> <span class="sw">mai</span> <span class="sw">bune.</span> <span class="sw">Acum</span> <span class="sw">experiența</span> <span class="sw">ei</span> <span class="sw">devine</span> <span class="sw em serif">a ta,</span> <span class="sw">lecție</span> <span class="sw">cu</span> <span class="sw">lecție.</span></p>
+<p style="margin: 22px 0 0; font-size: clamp(24px, 3.2vw, 46px); line-height: 1.14; font-weight: 600; letter-spacing: -0.03em; max-width: 1120px"><span class="sw">De</span> <span class="sw">pe</span> <span class="sw">terenurile</span> <span class="sw">de</span> <span class="sw em serif">zgură</span> <span class="sw">din</span> <span class="sw">România</span> <span class="sw">până</span> <span class="sw">în</span> <span class="sw">circuitul</span> <span class="sw">WTA,</span> <span class="sw">Liana</span> <span class="sw">Ungur</span> <span class="sw">a</span> <span class="sw">concurat</span> <span class="sw">peste</span> <span class="sw">un</span> <span class="sw">deceniu</span> <span class="sw">la</span> <span class="sw">cel</span> <span class="sw">mai</span> <span class="sw">înalt</span> <span class="sw">nivel.</span> <span class="sw">Acum</span> <span class="sw">experiența</span> <span class="sw">ei</span> <span class="sw">devine</span> <span class="sw em serif">a ta,</span> <span class="sw">lecție</span> <span class="sw">cu</span> <span class="sw">lecție.</span></p>
 </div>
 <div data-ref="mark" class="mark" aria-hidden="true" style="width: 76px; height: 76px; flex: none; margin-top: 26px; border-radius: 50%"></div>
 <i class="stem" aria-hidden="true" style="display: block; width: 1px; flex: 1; min-height: 20px; background: rgba(255,247,239,.6)"></i>
@@ -470,6 +487,41 @@ html[data-lang=en] [data-lang=ro],html[data-lang=ro] [data-lang=en]{display:none
 </div>
 </section>
 
+<section id="brain" data-ref="brain" style="position: relative; padding: 0 clamp(12px, 3vw, 40px) 12vh">
+<div data-ref="bcard" class="bcard">
+<svg class="bdots" aria-hidden="true"><defs><pattern id="bdot" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="25.5" cy="25.5" r="1.3" fill="currentColor"></circle></pattern></defs><rect width="100%" height="100%" fill="url(#bdot)"></rect></svg>
+<div class="bhead bi">
+<div data-lang="en">
+<p class="mono blabel">[ tennis &amp; the brain ]</p>
+<h2 class="bh2">Tennis trains the <span class="serif">mind</span>, too.</h2>
+<p class="blede">For kids, every rally is a workout for the developing brain.</p>
+</div>
+<div data-lang="ro">
+<p class="mono blabel">[ tenis și creier ]</p>
+<h2 class="bh2">Tenisul antrenează și <span class="serif">mintea</span>.</h2>
+<p class="blede">Pentru copii, fiecare schimb de mingi este un antrenament pentru creierul în dezvoltare.</p>
+</div>
+</div>
+<div class="bstage" aria-hidden="true"><div class="bglow"></div><canvas></canvas></div>
+<div class="blist">
+<div data-lang="en">
+<ol class="bol">
+<li class="bi"><span class="mono">[ 01 ]</span><div><h3>Coordination</h3><p>Eyes, hands and feet learn to work together on every shot.</p></div></li>
+<li class="bi"><span class="mono">[ 02 ]</span><div><h3>Quick decisions</h3><p>Every ball asks for a split-second choice: where, how and how hard.</p></div></li>
+<li class="bi"><span class="mono">[ 03 ]</span><div><h3>Focus and calm</h3><p>Point by point, kids learn to stay focused and calm under pressure.</p></div></li>
+</ol>
+</div>
+<div data-lang="ro">
+<ol class="bol">
+<li class="bi"><span class="mono">[ 01 ]</span><div><h3>Coordonare</h3><p>Ochii, mâinile și picioarele învață să lucreze împreună la fiecare lovitură.</p></div></li>
+<li class="bi"><span class="mono">[ 02 ]</span><div><h3>Decizii rapide</h3><p>Fiecare minge cere o alegere în fracțiuni de secundă: unde, cum și cât de tare.</p></div></li>
+<li class="bi"><span class="mono">[ 03 ]</span><div><h3>Concentrare și calm</h3><p>Punct cu punct, copiii învață să rămână atenți și calmi sub presiune.</p></div></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+
 <section id="lessons" data-ref="prog" style="position: relative; padding: 10vh clamp(16px, 4vw, 56px) 18vh">
 <div data-lang="en">
 <div style="display: flex; flex-direction: column; gap: 20px; max-width: 1240px">
@@ -581,7 +633,7 @@ class Component extends DCLogic {
     this.flashes = Array.from({ length: 12 }, () => ({ l: pct(4 + rnd() * 92), t: pct(36 + rnd() * 36), d: (7 + rnd() * 9).toFixed(1) + 's', dl: '-' + (rnd() * 16).toFixed(1) + 's' }));
     const mk = (k) => (el) => { this.r[k] = el; if (el) { this.units = null; this.kick(); } };
     this.refs = {};
-    ['root', 'hero', 'shadow', 'wrap', 'plate', 'mark', 'dots', 'dotsSvg', 'career', 'line', 'fill', 'prog', 'cta', 'ctaBtn', 'ball', 'roll', 'cue', 'crowd', 'fg', 'xray'].forEach((k) => { this.refs[k] = mk(k); });
+    ['root', 'hero', 'shadow', 'wrap', 'plate', 'mark', 'dots', 'dotsSvg', 'career', 'line', 'fill', 'prog', 'cta', 'ctaBtn', 'ball', 'roll', 'cue', 'crowd', 'fg', 'xray', 'brain', 'bcard'].forEach((k) => { this.refs[k] = mk(k); });
     this.onMove = (e) => {
       if (!this.r.hero && e && e.currentTarget) this.r.hero = e.currentTarget;
       const h = this.r.hero;
@@ -625,6 +677,7 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
     window.addEventListener('resize', this.onResize);
     this.kick();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(this.onResize);
     if (!this.reduce) this.introTimer = setTimeout(() => this.intro(), 1100);
     const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (!this.reduce && fine && window.innerWidth >= 900) this.vidTimer = setTimeout(() => {
@@ -672,6 +725,14 @@ class Component extends DCLogic {
     const r = this.state.lit ? '2600px' : this.spotOff ? '0px' : this.inside ? (h.clientWidth < 700 ? Math.round(spot * 0.65) : spot) + 'px' : '0px';
     h.style.setProperty('--r', r);
   }
+  labelWidths(btn) {
+    // text widths of the stadium button's two labels ([off, on]), measured in the button's own font
+    const lab = btn && btn.querySelector('[data-text="litLabel"]');
+    if (!lab) return null;
+    const cs = getComputedStyle(lab), ctx = this.mctx || (this.mctx = document.createElement('canvas').getContext('2d'));
+    ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    return LABELS[this.state.lang].lit.map((t) => ctx.measureText(t).width);
+  }
   cache() {
     const R = this.r;
     if (!R.root || !R.hero) return false;
@@ -685,8 +746,10 @@ class Component extends DCLogic {
       ring: R.plate ? R.plate.querySelector('.nowdot i') : null,
       cw: vis(R.root.querySelectorAll('.cw')),
       ti: vis(R.root.querySelectorAll('.ti')).map((el) => ({ el, parts: vis(el.querySelectorAll('.tp')) })),
-      cards: vis(R.root.querySelectorAll('.card'))
+      cards: vis(R.root.querySelectorAll('.card')),
+      bi: vis(R.root.querySelectorAll('.bi'))
     };
+    this.units.litW = this.labelWidths(this.units.litBtn);
     this.units.sw.forEach((el, i) => el.style.setProperty('--d', (380 + i * 60) + 'ms'));
     if (R.plate) vis(R.plate.querySelectorAll('.typed')).forEach((el, i) => {
       const n = el.textContent.length;
@@ -777,6 +840,12 @@ class Component extends DCLogic {
       el.style.opacity = l.toFixed(3);
       el.style.transform = l < 1 ? 'translate3d(0,' + ((1 - l) * 48).toFixed(1) + 'px,0)' : '';
     });
+    U.bi.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const l = anim ? ease(cl((vh - r.top) / (vh * 0.2))) : 1;   // rises in from the bottom edge, fully in 20% up
+      el.style.opacity = l.toFixed(3);
+      el.style.transform = l < 1 ? 'translate3d(0,' + ((1 - l) * 28).toFixed(1) + 'px,0)' : '';
+    });
     const cr = R.cta.getBoundingClientRect();
     const base = cl((vh * 0.9 - cr.top) / (vh * 0.55));
     U.cw.forEach((el, j) => {
@@ -788,20 +857,28 @@ class Component extends DCLogic {
     const size = this.props.ballSize ?? 112, ms = mob ? 0.55 : 1;
     const pr = R.prog.getBoundingClientRect();
     const br = R.ctaBtn ? R.ctaBtn.getBoundingClientRect() : { left: vw / 2, width: 0, top: cr.top + vh * 0.6 };
-    // phones: the ball rests just right of the "light up the stadium" button, never on top of it
+    // phones: the ball rests by the stadium button, never on it and never on Liana. Beside the shorter of
+    // the button's two labels it sits at her hand; while the longer label shows, the button reaches that
+    // spot, so the ball tucks in under the button instead, ending where the shorter button would end.
     const lb = mob && U.litBtn ? U.litBtn.getBoundingClientRect() : null, rad = size * ms / 2;
-    const home = lb && lb.width
-      ? { x: Math.min(lb.right + 16 + rad, vw - rad - 10), y: lb.top + lb.height / 2 }
-      : { x: vw * (mob ? 0.22 : 0.543), y: hr.top + hr.height * (mob ? 0.8 : 0.257) };
+    let home = { x: vw * (mob ? 0.22 : 0.543), y: hr.top + hr.height * (mob ? 0.8 : 0.257) };
+    if (lb && lb.width) {
+      const w = U.litW || [0, 0], extra = Math.max(0, w[this.state.lit ? 1 : 0] - Math.min(w[0], w[1]));
+      home = extra > 2
+        ? { x: lb.right - extra - rad, y: lb.bottom + 14 + rad }
+        : { x: Math.min(lb.right + 16 + rad, vw - rad - 10), y: lb.top + lb.height / 2 };
+    }
     if (R.shadow) { R.shadow.style.left = mob ? home.x.toFixed(1) + 'px' : '54.3%'; R.shadow.style.transform = mob ? 'scale(.55)' : ''; }
+    const bk = R.bcard ? R.bcard.getBoundingClientRect() : null;
     const T = [
       { x: home.x + c.px * (mob ? -8 : -34) + c.bx, y: home.y + c.py * (mob ? -6 : -20) + c.by, s: ms },
       (() => { const m = R.mark.getBoundingClientRect(); return { x: m.left + m.width / 2, y: m.top + m.height / 2, s: m.width / size }; })(),
       { x: lr.left + lr.width / 2, y: vh * 0.5, s: (mob ? 0.6 : 0.4) * ms },
+      ...(bk && R.brain ? [{ x: bk.right - (mob ? 30 : 64), y: bk.top + (mob ? 32 : 64), s: (mob ? 0.6 : 0.42) * ms }] : []),   // brain card, top-right corner
       { x: vw * (mob ? 0.86 : 0.9), y: pr.top + (mob ? 70 : 120), s: 0.55 * ms },
       { x: br.left + br.width / 2, y: br.top - size * 0.8 * ms * 0.5 - 20, s: 0.8 * ms }
     ];
-    const rects = [hr, sr, R.career.getBoundingClientRect(), pr, cr];
+    const rects = [hr, sr, R.career.getBoundingClientRect(), ...(bk && R.brain ? [R.brain.getBoundingClientRect()] : []), pr, cr];
     let i = 0;
     rects.forEach((r, k) => { if (r.top <= 1) i = k; });
     const tt = i < rects.length - 1 ? cl((vh - rects[i].bottom) / vh) : 0;
@@ -996,6 +1073,264 @@ function wireButtons() {
   c.componentDidMount();
   wireButtons();
 })();
+</script>
+<script type="module">
+/* "Tennis & the brain": a point-cloud brain area-sampled off a baked brain mesh (the brain form of the
+   Vesper template), recoloured for the academy: clay at the bottom, ball-lime on top, cream synapse
+   flashes, a lime halo under the mouse. three.js and the 43 KB mesh load only when the section comes
+   near; it draws only while on screen (30 fps on phones) and holds still for reduced motion. */
+const MESH_URL = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/vesper-5b73726b62/brain/brain-mesh.bin';
+const sec = document.getElementById('brain');
+const stage = sec && sec.querySelector('.bstage');
+const canvas = stage && stage.querySelector('canvas');
+
+const VERT = `
+attribute float aSeed; attribute float aOcclusion; attribute vec3 aNormal;
+uniform float iTime; uniform float iResolutionY; uniform float uSize; uniform float uSynapseRate;
+uniform float uCenterRadius; uniform float uFlowSpeed; uniform float uFlowAmount;
+uniform vec3 uHighlightPos; uniform float uHighlightRadius; uniform float uHighlightStrength;
+uniform float uExplode; uniform float uExplodeDist;
+uniform vec2 uMouse; uniform float uCursor; uniform float uAspect; uniform float uCursorRadius;
+varying float vSeed; varying float vSynapse; varying float vHemi; varying float vDepth;
+varying float vFrontness; varying float vCenterness; varying float vOcclusion; varying float vHighlight;
+varying float vFar; varying float vCursor; varying vec3 vWorldPos;
+void main() {
+  vSeed = aSeed; vOcclusion = aOcclusion;
+  vec3 p = position; vWorldPos = p; vHemi = step(0.0, p.x);
+  vHighlight = (1.0 - smoothstep(0.0, uHighlightRadius, distance(position, uHighlightPos))) * uHighlightStrength;
+  vec3 focalDir = normalize(uHighlightPos + vec3(1e-5));
+  float align = dot(normalize(position + vec3(1e-5)), focalDir);
+  vFar = smoothstep(0.55, -0.35, align);
+  vec3 rad = normalize(p + vec3(1e-5));
+  float breathe = sin(iTime * 1.6 + aSeed * 6.0) * 0.012;
+  p += rad * breathe;
+  vec3 nrm = normalize(aNormal + vec3(1e-5));
+  vec3 ref = abs(nrm.y) < 0.95 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+  vec3 tA = normalize(cross(nrm, ref));
+  vec3 tB = cross(nrm, tA);
+  float ph = iTime * uFlowSpeed + aSeed * 6.2831;
+  vec3 loopDir = tA * cos(ph) + tB * sin(ph);
+  p += loopDir * uFlowAmount;
+  vec3 exDir = normalize(rad + vec3(sin(aSeed * 41.0), cos(aSeed * 57.0), sin(aSeed * 73.0)) * 0.45);
+  p += exDir * uExplode * uExplodeDist;
+  float period = mix(3.0, 9.0, aSeed);
+  float firePhase = aSeed * period;
+  float ft = mod(iTime + firePhase, period);
+  float fire = pow(clamp(1.0 - ft / 0.4, 0.0, 1.0), 2.5);
+  if (aSeed > uSynapseRate) fire = 0.0;
+  vSynapse = fire;
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  vec4 centerMv = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+  float rel = centerMv.z - mv.z;
+  vFrontness = clamp(rel * 0.6 + 0.5, 0.0, 1.0);
+  gl_Position = projectionMatrix * mv;
+  vec4 centerClip = projectionMatrix * centerMv;
+  vec2 centerNDC = centerClip.xy / max(0.0001, centerClip.w);
+  vec2 pNDC = gl_Position.xy / max(0.0001, gl_Position.w);
+  float screenDist = length(pNDC - centerNDC);
+  vCenterness = 1.0 - clamp(screenDist / max(0.05, uCenterRadius), 0.0, 1.0);
+  vec2 dMouse = pNDC - uMouse; dMouse.x *= uAspect;
+  vCursor = (1.0 - smoothstep(0.0, uCursorRadius, length(dMouse))) * uCursor;
+  float baseSize = uSize * (iResolutionY / 720.0) * (200.0 / -mv.z);
+  gl_PointSize = baseSize * (1.0 + fire * 0.8 + vHighlight * 1.8 + vCursor * 1.3);
+  vDepth = -mv.z;
+}`;
+
+const FRAG = `
+uniform vec3 uCool; uniform vec3 uWarm; uniform vec3 uEdgeColor; uniform vec3 uCenterColor;
+uniform float uCenterFalloff; uniform vec3 uSynapse; uniform float iAlpha; uniform float uGlow;
+uniform float uDepthDarkness; uniform vec3 uDeepColor; uniform float uOcclusionStrength;
+uniform vec3 uHighlightColor; uniform float uHighlightStrength; uniform float uFocusFadeStrength;
+uniform float uIsolateStrength; uniform float uExplode; uniform vec3 uCursorColor;
+varying float vSeed; varying float vSynapse; varying float vHemi; varying float vDepth;
+varying float vFrontness; varying float vCenterness; varying float vOcclusion; varying float vHighlight;
+varying float vFar; varying float vCursor; varying vec3 vWorldPos;
+void main() {
+  vec2 p = gl_PointCoord - 0.5;
+  float r = length(p);
+  if (r > 0.5) discard;
+  float core = pow(smoothstep(0.5, 0.0, r), 2.2);
+  float t = pow(vCenterness, max(0.05, uCenterFalloff));
+  float vt = clamp(smoothstep(-0.7, 0.9, vWorldPos.y) + vSeed * 0.12, 0.0, 1.0);
+  vec3 grad = mix(uCool, uWarm, vt);
+  vec3 base = mix(grad, uCenterColor, t);
+  base = mix(base, uEdgeColor, (1.0 - t) * 0.18);
+  base = mix(base, uDeepColor, clamp(vOcclusion * uOcclusionStrength, 0.0, 1.0));
+  vec3 col = base + uSynapse * vSynapse * 2.0;
+  col = mix(col, uHighlightColor, vHighlight * 0.5);
+  col += uHighlightColor * vHighlight * 0.7;
+  float nonFocus = (1.0 - vHighlight) * uHighlightStrength;
+  col = mix(col, uDeepColor, nonFocus * uIsolateStrength);
+  float depthMul = mix(1.0 - uDepthDarkness, 1.0, vFrontness);
+  col *= depthMul;
+  float alphaOut = core * iAlpha * mix(1.0 - uDepthDarkness * 0.7, 1.0, vFrontness);
+  alphaOut *= 1.0 + vHighlight * 0.8;
+  float focusDim = 1.0 - uHighlightStrength * uFocusFadeStrength * vFar;
+  col *= focusDim; alphaOut *= focusDim;
+  col += uCursorColor * vCursor * 0.8;
+  alphaOut += vCursor * core * 0.32;
+  alphaOut *= 1.0 - smoothstep(0.0, 1.0, uExplode) * 0.8;
+  gl_FragColor = vec4(col * uGlow, alphaOut);
+}`;
+
+// VBRN container: u32 magic, u32 version, u32 vertexCount, u32 indexCount, int16 xyz (/32767), uint16 indices
+function decode(buffer) {
+  const view = new DataView(buffer);
+  if (view.getUint32(0, true) !== 0x4e524256) throw new Error('brain mesh: bad magic');
+  const vertexCount = view.getUint32(8, true), indexCount = view.getUint32(12, true);
+  const q = new Int16Array(buffer, 16, vertexCount * 3);
+  const positions = new Float32Array(vertexCount * 3);
+  for (let i = 0; i < positions.length; i++) positions[i] = q[i] / 32767;
+  const base = 16 + vertexCount * 6;
+  return { positions, indices: new Uint16Array(buffer.slice(base, base + indexCount * 2)) };
+}
+
+// Area-weighted surface sampling: triangles are picked in proportion to their area (binary search on a
+// cumulative-area table), so dense patches of tiny triangles don't clump the cloud.
+function sample(THREE, P, I, count, radius) {
+  const tris = I.length / 3, cdf = new Float64Array(tris);
+  let total = 0;
+  const edges = (t) => {
+    const a = I[t * 3] * 3, b = I[t * 3 + 1] * 3, c = I[t * 3 + 2] * 3;
+    const e1 = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]], e2 = [P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]];
+    return { a, e1, e2, n: [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]] };
+  };
+  for (let t = 0; t < tris; t++) { const { n } = edges(t); total += Math.hypot(n[0], n[1], n[2]) * 0.5; cdf[t] = total; }
+  const pos = new Float32Array(count * 3), nrm = new Float32Array(count * 3), seed = new Float32Array(count);
+  for (let i = 0; i < count; i++) {
+    const r = Math.random() * total;
+    let lo = 0, hi = tris - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (cdf[m] < r) lo = m + 1; else hi = m; }
+    const { a, e1, e2, n } = edges(lo);
+    let u = Math.random(), v = Math.random();
+    if (u + v > 1) { u = 1 - u; v = 1 - v; }
+    const len = Math.hypot(n[0], n[1], n[2]) || 1;
+    for (let k = 0; k < 3; k++) { pos[i * 3 + k] = (P[a + k] + e1[k] * u + e2[k] * v) * radius; nrm[i * 3 + k] = n[k] / len; }
+    seed[i] = Math.random();
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('aNormal', new THREE.BufferAttribute(nrm, 3));
+  g.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
+  g.setAttribute('aOcclusion', new THREE.BufferAttribute(new Float32Array(count), 1));
+  return g;
+}
+
+if (canvas) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const phone = innerWidth <= 760;
+  const COUNT = innerWidth <= 640 ? 22000 : innerWidth <= 1024 ? 40000 : 65000;
+  const FRAME_MS = 1000 / (phone ? 30 : 60);
+  let status = 'idle', onScreen = false, raf = 0, draw = null;
+  const kick = () => { if (draw && !raf && onScreen && !document.hidden) raf = requestAnimationFrame(draw); };
+
+  async function init() {
+    const [THREE, buf] = await Promise.all([
+      import('three'),
+      fetch(MESH_URL).then((r) => { if (!r.ok) throw new Error('brain mesh: HTTP ' + r.status); return r.arrayBuffer(); })
+    ]);
+    const mesh = decode(buf);
+    const geo = sample(THREE, mesh.positions, mesh.indices, COUNT, 1.15);
+    // colours go in as plain sRGB: the shader writes them straight out (no tone mapping, no bloom)
+    const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return new THREE.Vector3((n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); };
+    const U = {
+      iTime: { value: 0 }, iResolutionY: { value: 720 }, iAlpha: { value: 0 },
+      uSize: { value: 0.067 }, uSynapseRate: { value: 0.1 }, uCenterRadius: { value: 0.37 }, uCenterFalloff: { value: 4 },
+      uFlowSpeed: { value: 2.3 }, uFlowAmount: { value: 0.025 }, uGlow: { value: 1.4 }, uDepthDarkness: { value: 0.6 },
+      uHighlightPos: { value: new THREE.Vector3() }, uHighlightRadius: { value: 0.6 }, uHighlightStrength: { value: 0 },
+      uFocusFadeStrength: { value: 0.55 }, uIsolateStrength: { value: 0.88 }, uOcclusionStrength: { value: 0 },
+      uExplode: { value: 1 }, uExplodeDist: { value: 5 },
+      uMouse: { value: new THREE.Vector2() }, uCursor: { value: 0 }, uAspect: { value: 1 }, uCursorRadius: { value: 0.1 },
+      uCool: { value: rgb('#c2502b') }, uWarm: { value: rgb('#d8f23a') }, uEdgeColor: { value: rgb('#c2502b') },
+      uCenterColor: { value: rgb('#000000') }, uSynapse: { value: rgb('#fff7ef') }, uDeepColor: { value: rgb('#121316') },
+      uHighlightColor: { value: rgb('#d8f23a') }, uCursorColor: { value: rgb('#d8f23a') }
+    };
+    const mat = new THREE.ShaderMaterial({ uniforms: U, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+    const points = new THREE.Points(geo, mat);
+    points.frustumCulled = false;
+    const group = new THREE.Group();
+    group.add(points);
+    const scene = new THREE.Scene();
+    scene.add(group);
+    const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 50);
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance' });
+    const dpr = Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.75);
+    renderer.setPixelRatio(dpr);
+    renderer.setClearColor(0x000000, 0);
+
+    const fit = () => {
+      const w = stage.clientWidth, h = stage.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.position.set(0, 0, 3.05 * Math.max(1, 1.05 / camera.aspect));   // narrow stages pull back so the profile still fits
+      camera.lookAt(0, 0, 0);
+      camera.updateProjectionMatrix();
+      // point size follows the stage height, with a floor: in a card-sized stage the template's
+      // full-screen sizing leaves sub-3px points that barely glow
+      U.iResolutionY.value = Math.max(h, 640) * dpr;
+      U.uAspect.value = w / h;
+      U.uCursorRadius.value = Math.min(0.13, Math.max(0.04, 0.1 * 4.6 / camera.position.length()));
+    };
+    fit();
+    new ResizeObserver(() => { fit(); kick(); }).observe(stage);
+
+    const mouse = { x: 0, y: 0, on: 0 };
+    if (fine) {
+      stage.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const r = stage.getBoundingClientRect();
+        mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1; mouse.y = 1 - ((e.clientY - r.top) / r.height) * 2; mouse.on = 1;
+      });
+      stage.addEventListener('pointerleave', () => { mouse.on = 0; });
+    }
+
+    const cl = (v) => Math.min(Math.max(v, 0), 1);
+    const sstep = (a, b, x) => { const t = cl((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+    const smoother = (x) => { const t = cl(x); return t * t * t * (t * (t * 6 - 15) + 10); };
+    const t0 = performance.now();
+    let last = 0, appear = reduce ? 1 : 0, cursor = 0, ry = 0, rx = 0;
+    draw = (now) => {
+      raf = 0;
+      if (!onScreen || document.hidden) return;
+      if (last && now - last < FRAME_MS - 2) { raf = requestAnimationFrame(draw); return; }
+      const f = Math.min(3, last ? (now - last) / 16.667 : 1);   // frames elapsed at 60 fps, for frame-rate independent easing
+      last = now;
+      const r = sec.getBoundingClientRect(), vh = innerHeight;
+      // assemble as the card rises into view (scattered dust → brain), spin a little with the scroll
+      const enter = cl((vh - r.top) / (vh * 0.8));
+      const target = reduce ? 1 : smoother(sstep(0.1, 0.9, enter));
+      appear += (target - appear) * (1 - Math.pow(0.88, f));
+      const through = cl((vh - r.top) / (vh + r.height));
+      const time = reduce ? 4 : (now - t0) / 1000;
+      cursor += (mouse.on - cursor) * (1 - Math.pow(0.9, f));
+      U.uMouse.value.x += (mouse.x - U.uMouse.value.x) * 0.18;
+      U.uMouse.value.y += (mouse.y - U.uMouse.value.y) * 0.18;
+      ry += (Math.max(-1, Math.min(1, mouse.x)) * 0.22 * cursor - ry) * 0.05;
+      rx += (-Math.max(-1, Math.min(1, mouse.y)) * 0.22 * 0.65 * cursor - rx) * 0.05;
+      U.iTime.value = time;
+      U.iAlpha.value = appear;
+      U.uExplode.value = 1 - appear;
+      U.uCursor.value = cursor;
+      // lateral profile (frontal lobe left, cerebellum right) when the card is centred, turning a little
+      // as it scrolls past, with a slow sway. The template's base angle shows this mesh head-on, hence -π.
+      group.rotation.y = -1.309 - Math.PI + (reduce ? 0 : (through - 0.5) * 1.3 + Math.sin(time * 0.3) * 0.12) + ry;
+      group.rotation.x = rx;
+      renderer.render(scene, camera);
+      if (!reduce || Math.abs(target - appear) > 0.001) raf = requestAnimationFrame(draw);
+    };
+  }
+
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || status !== 'idle') return;
+    status = 'loading';
+    init().then(() => { status = 'ready'; kick(); })
+      .catch((err) => { status = 'failed'; stage.classList.add('nobrain'); console.warn('[brain]', err); });
+  }, { rootMargin: '100% 0px' }).observe(sec);
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; kick(); }).observe(stage);
+  document.addEventListener('visibilitychange', kick);
+}
 </script>
 </body>
 </html>
